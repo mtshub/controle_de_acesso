@@ -18,25 +18,25 @@ public class UsuarioController {
     private UsuarioRepository usuarioRepository;
 
     @GetMapping
-    public List<Usuario> getUsuario(){
-     return usuarioRepository.findAll();
+    public List<Usuario> getUsuario() {
+        return usuarioRepository.findAll();
     }
 
     @PostMapping
-    public Usuario createUsuario(@RequestBody Usuario usuario){
+    public Usuario createUsuario(@RequestBody Usuario usuario) {
         return usuarioRepository.save(usuario);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Usuario> getUsuarioByID (@PathVariable Long id){
-       Optional<Usuario> usuario = usuarioRepository.findById(id);
+    public ResponseEntity<Usuario> getUsuarioByID(@PathVariable Long id) {
+        Optional<Usuario> usuario = usuarioRepository.findById(id);
         return usuario.map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Usuario> updateUsuario(@PathVariable Long id, @RequestBody Usuario usuarioAtualizado){
+    public ResponseEntity<Usuario> updateUsuario(@PathVariable Long id, @RequestBody Usuario usuarioAtualizado) {
         Optional<Usuario> usuarioExistente = usuarioRepository.findById(id);
-        if (usuarioExistente.isPresent()){
+        if (usuarioExistente.isPresent()) {
             Usuario usuario = usuarioExistente.get();
 
             usuario.setIdAcesso(usuarioAtualizado.getIdAcesso());
@@ -47,21 +47,20 @@ public class UsuarioController {
 
             usuarioRepository.save(usuario);
             return ResponseEntity.ok(usuario);
-        }else {
-            return ResponseEntity.notFound().build();
         }
+
+        return ResponseEntity.notFound().build();
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteUsuario(@PathVariable Long id){
+    public ResponseEntity<Void> deleteUsuario(@PathVariable Long id) {
 
-      if (usuarioRepository.existsById(id)){
-          usuarioRepository.deleteById(id);
-          return new ResponseEntity<>(HttpStatus.NO_CONTENT);
-      }else {
-          return ResponseEntity.notFound().build();
-      }
+        if (usuarioRepository.existsById(id)) {
+            usuarioRepository.deleteById(id);
+            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        }
 
+        return ResponseEntity.notFound().build();
     }
 
 
