@@ -10,4 +10,5 @@ public class ControleDeAcessoApplication {
 		SpringApplication.run(ControleDeAcessoApplication.class, args);
 	}
 
+
 }
