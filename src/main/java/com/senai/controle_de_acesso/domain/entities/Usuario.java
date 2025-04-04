@@ -7,7 +7,7 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
 @Entity
-public class Usuario {
+public abstract class Usuario {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -18,9 +18,7 @@ public class Usuario {
     private String email;
     private String foto;
 
-
     public Usuario(){
-
     }
 
     public Usuario(Long id, Integer idAcesso, String nome, String telefone, String email, String foto) {
