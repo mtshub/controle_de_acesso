@@ -1,6 +1,6 @@
-package com.senai.controle_de_acesso.repository;
+package com.senai.controle_de_acesso.domain.repositories;
 
-import com.senai.controle_de_acesso.entity.Usuario;
+import com.senai.controle_de_acesso.domain.entities.Usuario;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

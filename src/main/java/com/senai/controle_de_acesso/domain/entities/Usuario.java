@@ -1,4 +1,4 @@
-package com.senai.controle_de_acesso.entity;
+package com.senai.controle_de_acesso.domain.entities;
 
 
 import jakarta.persistence.Entity;

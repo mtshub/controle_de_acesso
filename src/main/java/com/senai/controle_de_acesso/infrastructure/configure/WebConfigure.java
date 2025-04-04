@@ -1,4 +1,4 @@
-package com.senai.controle_de_acesso.configure;
+package com.senai.controle_de_acesso.infrastructure.configure;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.web.servlet.config.annotation.ViewControllerRegistry;

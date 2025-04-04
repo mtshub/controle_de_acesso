@@ -1,8 +1,8 @@
-package com.senai.controle_de_acesso.controller;
+package com.senai.controle_de_acesso.presentation.controllers;
 
 
-import com.senai.controle_de_acesso.entity.Usuario;
-import com.senai.controle_de_acesso.repository.UsuarioRepository;
+import com.senai.controle_de_acesso.domain.entities.Usuario;
+import com.senai.controle_de_acesso.domain.repositories.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
