@@ -1,41 +1,29 @@
 package com.senai.controle_de_acesso.domain.entities;
 
-
-import jakarta.persistence.Entity;
+import jakarta.persistence.*;
+import lombok.*;
+import java.time.LocalDateTime;
 
 @Entity
+@Table(name = "registros_acesso")
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
 public class RegistroDeAcesso {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @ManyToOne
+    @JoinColumn(name = "usuario_id", nullable = false)
     private Usuario usuario;
-    private String horario;
-    private String data;
 
-    public RegistroDeAcesso() {
-    }
+    @Column(nullable = false)
+    private LocalDateTime dataHora;
 
-    public RegistroDeAcesso(Usuario usuario, String horario, String data) {
-        this.usuario = usuario;
-        this.horario = horario;
-        this.data = data;
-    }
-
-    public Usuario getUsuario() {
-        return usuario;
-    }
-
-    public String getHorario() {
-        return horario;
-    }
-
-    public String getData() {
-        return data;
-    }
-
-    @Override
-    public String toString() {
-        return "RegistroDeAcesso{" +
-                "usuario=" + usuario +
-                ", horario='" + horario + '\'' +
-                ", data='" + data + '\'' +
-                '}';
-    }
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 10)
+    private TipoAcesso tipo;
 }
