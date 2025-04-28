@@ -11,6 +11,7 @@ import lombok.*;
 @AllArgsConstructor
 public class Aluno extends Usuario {
 
+
     @Column(nullable = false, length = 50)
     private String curso;
 }

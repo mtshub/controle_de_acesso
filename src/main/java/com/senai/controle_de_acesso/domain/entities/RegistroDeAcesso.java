@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import lombok.*;
 import java.time.LocalDateTime;
 
+//NÃO É MAIS NECESSARIO POIS O OCORRENCIA JÁ FAZ ISSO
+
 @Entity
 @Table(name = "registros_acesso")
 @Getter
