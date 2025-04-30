@@ -16,6 +16,8 @@ public abstract class Usuario {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    //adicionar cpf
+
     @Column(name = "id_acesso", nullable = false, unique = true)
     private Integer idAcesso;
 
