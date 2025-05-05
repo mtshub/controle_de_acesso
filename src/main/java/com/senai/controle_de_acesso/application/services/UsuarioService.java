@@ -1,4 +1,38 @@
 package com.senai.controle_de_acesso.application.services;
 
+import com.senai.controle_de_acesso.application.dto.UsuarioDTO;
+import com.senai.controle_de_acesso.domain.entities.usuarios.AQV;
+import com.senai.controle_de_acesso.domain.entities.usuarios.Coordenador;
+import com.senai.controle_de_acesso.domain.entities.usuarios.Profressor;
+import com.senai.controle_de_acesso.domain.entities.usuarios.Usuario;
+import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Aluno;
+import com.senai.controle_de_acesso.domain.repositories.UsuarioRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Service
 public class UsuarioService {
+    @Autowired
+    private UsuarioRepository usuarioRepository;
+
+    public void cadastrarUsuario(UsuarioDTO dto){
+        Usuario usuario;
+
+        switch (dto.tipoDeUsuario()){
+            case ALUNO -> usuario = new Aluno();
+            case AQV -> usuario = new AQV();
+            case COORDENADOR -> usuario = new Coordenador();
+            case PROFRESSOR -> usuario = new Profressor();
+            default -> throw new IllegalArgumentException("Tipo de suario invalido");
+        }
+
+        usuario.setNome(dto.nome());
+        usuario.setCpf(dto.cpf());
+        usuario.setEmail(dto.email());
+        usuario.setDataNascimento(dto.dataNascimento());
+        usuario.setIdAcesso("");
+        usuario.setSenha("");
+
+        usuarioRepository.save(usuario);
+    }
 }
