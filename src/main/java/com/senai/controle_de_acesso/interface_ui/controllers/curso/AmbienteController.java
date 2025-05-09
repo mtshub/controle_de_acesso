@@ -26,10 +26,25 @@ public class AmbienteController{
         return ResponseEntity.ok(ambienteService.listarAmbiente());
     }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<AmbienteDTO> listarAmbientePorId (@PathVariable Long id){
+        return ambienteService.buscarPorId(id)
+                .map(ResponseEntity::ok)
+                .orElse(ResponseEntity.notFound().build());
+    }
+
     @PutMapping("/{id}")
     public ResponseEntity<String> atualizarAmbiente(@PathVariable Long id, @RequestBody AmbienteDTO dto){
         if (ambienteService.atualizarAmbiente(id, dto)){
             return ResponseEntity.ok("Ambiente atualizado com sucesso!!");
+        }
+        return ResponseEntity.notFound().build();
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deletarAmbiente(@PathVariable Long id){
+        if (ambienteService.deletarAmbiente(id)){
+            return ResponseEntity.ok("Ambiente deletado com sucesso!!");
         }
         return ResponseEntity.notFound().build();
     }

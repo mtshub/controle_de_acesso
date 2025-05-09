@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class AmbienteService {
@@ -28,11 +29,25 @@ public class AmbienteService {
         )).toList();
     }
 
+    public Optional <AmbienteDTO> buscarPorId(Long id){
+        return ambienteRepo.findById(id).map(ambiente -> new AmbienteDTO(
+                ambiente.getNome()
+        ));
+    }
+
     public boolean atualizarAmbiente(Long id, AmbienteDTO dto){
         return ambienteRepo.findById(id).map(ambiente -> {
             ambiente.setNome(dto.nome());
             ambienteRepo.save(ambiente);
             return true;
         }).orElse(false);
+    }
+
+    public boolean deletarAmbiente(Long id){
+        if (ambienteRepo.existsById(id)) {
+            ambienteRepo.deleteById(id);
+            return true;
+        }
+        return false;
     }
 }
