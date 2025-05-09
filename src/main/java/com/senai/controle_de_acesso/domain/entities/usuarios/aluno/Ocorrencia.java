@@ -2,8 +2,8 @@ package com.senai.controle_de_acesso.domain.entities.usuarios.aluno;
 
 import com.senai.controle_de_acesso.domain.entities.curso.UnidadeCurriculares;
 import com.senai.controle_de_acesso.domain.entities.usuarios.Profressor;
-import com.senai.controle_de_acesso.domain.enus.StatusDaOcorrencia;
-import com.senai.controle_de_acesso.domain.enus.TipoDeOcorrencia;
+import com.senai.controle_de_acesso.domain.enums.StatusDaOcorrencia;
+import com.senai.controle_de_acesso.domain.enums.TipoDeOcorrencia;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;

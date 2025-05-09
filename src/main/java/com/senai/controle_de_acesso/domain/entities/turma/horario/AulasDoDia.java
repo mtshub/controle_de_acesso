@@ -1,6 +1,6 @@
 package com.senai.controle_de_acesso.domain.entities.turma.horario;
 
-import com.senai.controle_de_acesso.domain.enus.DiasSemanais;
+import com.senai.controle_de_acesso.domain.enums.DiasSemanais;
 import jakarta.persistence.*;
 
 import java.util.List;

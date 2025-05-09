@@ -1,4 +1,4 @@
-package com.senai.controle_de_acesso.domain.enus;
+package com.senai.controle_de_acesso.domain.enums;
 
 
 public enum TipoAcesso {
