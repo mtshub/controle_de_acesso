@@ -11,6 +11,7 @@ public record UsuarioDTO(
         String telefone,
         LocalDate dataNascimento,
         String email,
-        TipoDeUsuario tipoDeUsuario
+        TipoDeUsuario tipoDeUsuario,
+        Boolean Status
 )
 {}

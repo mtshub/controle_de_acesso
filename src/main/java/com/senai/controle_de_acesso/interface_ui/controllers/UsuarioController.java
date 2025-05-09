@@ -38,7 +38,15 @@ public class UsuarioController {
     @PutMapping("/{id}")
     public ResponseEntity<String> atualizarUsuario(@PathVariable Long id, @RequestBody UsuarioDTO usuarioDto) {
         if(usuarioService.atualizarUsuario (id, usuarioDto)) {
-            return ResponseEntity.ok("Usuário atualizado com sucesso");
+            return ResponseEntity.ok("Usuário atualizado com sucesso!");
+        }
+        return ResponseEntity.notFound().build();
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<String> deletarUsuario(@PathVariable Long id) {
+        if(usuarioService.deletarUsuario(id)) {
+            return ResponseEntity.ok("Usuario deletado com sucesso!");
         }
         return ResponseEntity.notFound().build();
     }

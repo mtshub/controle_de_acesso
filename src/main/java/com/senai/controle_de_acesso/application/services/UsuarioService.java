@@ -49,7 +49,8 @@ public class UsuarioService {
                                 usuario.getTelefone(),
                                 usuario.getDataNascimento(),
                                 usuario.getEmail(),
-                                usuario.getTipoDeUsuario()
+                                usuario.getTipoDeUsuario(),
+                                usuario.isStatus()
                         )
                 ).toList();
     }
@@ -63,7 +64,8 @@ public class UsuarioService {
                         usuario.getTelefone(),
                         usuario.getDataNascimento(),
                         usuario.getEmail(),
-                        usuario.getTipoDeUsuario()
+                        usuario.getTipoDeUsuario(),
+                        usuario.isStatus()
                 )
         );
     }
@@ -72,6 +74,16 @@ public class UsuarioService {
         return usuarioRepository.findById(id).map(
                 usuario -> {
                     usuario.atualizarUsuario(usuarioDTO);
+                    usuarioRepository.save(usuario);
+                    return true;
+                }
+        ).orElse(false);
+    }
+
+    public boolean deletarUsuario(Long id) {
+        return usuarioRepository.findById(id).map(
+                usuario -> {
+                    usuario.setStatus(false);
                     usuarioRepository.save(usuario);
                     return true;
                 }
