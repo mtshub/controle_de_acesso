@@ -1,6 +1,6 @@
 package com.senai.controle_de_acesso.application.dto;
 
-import com.senai.controle_de_acesso.domain.enus.TipoDeUsuario;
+import com.senai.controle_de_acesso.domain.enums.TipoDeUsuario;
 
 import java.time.LocalDate;
 
@@ -11,6 +11,5 @@ public record UsuarioDTO(
         LocalDate dataNascimento,
         String email,
         TipoDeUsuario tipoDeUsuario
-
-) {
-}
+)
+{}

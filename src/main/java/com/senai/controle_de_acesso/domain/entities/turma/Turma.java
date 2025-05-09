@@ -1,7 +1,7 @@
 package com.senai.controle_de_acesso.domain.entities.turma;
 
 import com.senai.controle_de_acesso.domain.entities.curso.Curso;
-import com.senai.controle_de_acesso.domain.enus.Periodos;
+import com.senai.controle_de_acesso.domain.enums.Periodos;
 import jakarta.persistence.*;
 
 import java.util.List;

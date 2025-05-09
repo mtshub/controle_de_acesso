@@ -6,19 +6,24 @@ import com.senai.controle_de_acesso.domain.entities.usuarios.Coordenador;
 import com.senai.controle_de_acesso.domain.entities.usuarios.Profressor;
 import com.senai.controle_de_acesso.domain.entities.usuarios.Usuario;
 import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Aluno;
+import com.senai.controle_de_acesso.domain.enums.TipoDeUsuario;
 import com.senai.controle_de_acesso.domain.repositories.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+import static com.senai.controle_de_acesso.domain.enums.TipoDeUsuario.*;
 
 @Service
 public class UsuarioService {
     @Autowired
     private UsuarioRepository usuarioRepository;
 
-    public void cadastrarUsuario(UsuarioDTO dto){
+    public void cadastrarUsuario(UsuarioDTO dto) {
         Usuario usuario;
 
-        switch (dto.tipoDeUsuario()){
+        switch (dto.tipoDeUsuario()) {
             case ALUNO -> usuario = new Aluno();
             case AQV -> usuario = new AQV();
             case COORDENADOR -> usuario = new Coordenador();
@@ -34,5 +39,19 @@ public class UsuarioService {
         usuario.setSenha("");
 
         usuarioRepository.save(usuario);
+    }
+
+    public List<UsuarioDTO> listarUsuarios() {
+        return usuarioRepository.findAll().stream()
+                .map(
+                        usuario -> new UsuarioDTO(
+                                usuario.getId(),
+                                usuario.getNome(),
+                                usuario.getCpf(),
+                                usuario.getDataNascimento(),
+                                usuario.getEmail(),
+                                usuario.getTipoDeUsuario()
+                        )
+                ).toList();
     }
 }

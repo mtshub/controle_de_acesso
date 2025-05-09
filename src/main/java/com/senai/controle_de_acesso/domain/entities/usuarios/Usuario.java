@@ -1,6 +1,8 @@
 package com.senai.controle_de_acesso.domain.entities.usuarios;
 
 
+import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Aluno;
+import com.senai.controle_de_acesso.domain.enums.TipoDeUsuario;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -30,4 +32,14 @@ public class Usuario {
 
     @ElementCollection(fetch = FetchType.EAGER)
     protected List<String> permissoes;
+
+    public TipoDeUsuario getTipoDeUsuario() {
+        return switch (this) {
+            case Aluno aluno -> TipoDeUsuario.ALUNO;
+            case AQV aqv -> TipoDeUsuario.AQV;
+            case Coordenador coordenador -> TipoDeUsuario.COORDENADOR;
+            case Profressor profressor -> TipoDeUsuario.PROFRESSOR;
+            default -> throw new IllegalStateException("Tipo de usuário desconhecido: " + this.getClass().getSimpleName());
+        };
+    }
 }

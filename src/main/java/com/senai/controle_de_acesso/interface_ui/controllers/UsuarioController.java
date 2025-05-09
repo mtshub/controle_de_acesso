@@ -24,4 +24,6 @@ public class UsuarioController {
         usuarioService.cadastrarUsuario(dto);
         return  ResponseEntity.ok().build();
     }
+
+
 }

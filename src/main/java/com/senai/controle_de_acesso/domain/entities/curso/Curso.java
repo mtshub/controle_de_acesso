@@ -1,6 +1,6 @@
 package com.senai.controle_de_acesso.domain.entities.curso;
 
-import com.senai.controle_de_acesso.domain.enus.TipoDeCurso;
+import com.senai.controle_de_acesso.domain.enums.TipoDeCurso;
 import jakarta.persistence.*;
 
 import java.util.List;
