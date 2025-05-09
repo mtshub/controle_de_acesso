@@ -25,5 +25,13 @@ public class UsuarioController {
         return  ResponseEntity.ok().build();
     }
 
+    @GetMapping
+    public ResponseEntity<List<UsuarioDTO>> listarUsuarios() {
+        return ResponseEntity.ok(usuarioService.listarUsuarios());
+    }
 
+    @GetMapping("/{id}")
+    public ResponseEntity<UsuarioDTO> listarUsuarioPorId(@PathVariable Long id) {
+        return usuarioService.listarPorId(id).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
+    }
 }
