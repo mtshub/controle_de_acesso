@@ -1,0 +1,31 @@
+package com.senai.controle_de_acesso.domain.entities.turma;
+
+import com.senai.controle_de_acesso.domain.entities.curso.Curso;
+import com.senai.controle_de_acesso.domain.enus.Periodos;
+import jakarta.persistence.*;
+
+import java.util.List;
+
+@Entity
+public class Turma {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private long id;
+
+    private String nome;
+    private Periodos periodos;
+    private String dataInicial;
+    private String horarioDeEntrada;
+    private int quantidadeDeSemestres;
+    private int quantidadeDeAulasPorDia;
+
+
+
+    @ManyToOne
+    private Curso curso;
+
+    @OneToMany
+    private List<SubTurma> subTurmas;
+
+}
