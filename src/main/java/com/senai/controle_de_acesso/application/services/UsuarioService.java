@@ -34,6 +34,7 @@ public class UsuarioService {
         usuario.setDataNascimento(dto.dataNascimento());
         usuario.setIdAcesso("");
         usuario.setSenha("");
+        usuario.setStatus(true);
 
         usuarioRepository.save(usuario);
     }
@@ -45,6 +46,7 @@ public class UsuarioService {
                                 usuario.getId(),
                                 usuario.getNome(),
                                 usuario.getCpf(),
+                                usuario.getTelefone(),
                                 usuario.getDataNascimento(),
                                 usuario.getEmail(),
                                 usuario.getTipoDeUsuario()
@@ -58,10 +60,21 @@ public class UsuarioService {
                         usuario.getId(),
                         usuario.getNome(),
                         usuario.getCpf(),
+                        usuario.getTelefone(),
                         usuario.getDataNascimento(),
                         usuario.getEmail(),
                         usuario.getTipoDeUsuario()
                 )
         );
+    }
+
+    public boolean atualizarUsuario(Long id, UsuarioDTO usuarioDTO) {
+        return usuarioRepository.findById(id).map(
+                usuario -> {
+                    usuario.atualizarUsuario(usuarioDTO);
+                    usuarioRepository.save(usuario);
+                    return true;
+                }
+        ).orElse(false);
     }
 }

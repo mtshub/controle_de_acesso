@@ -20,7 +20,7 @@ public class UsuarioController {
     UsuarioService usuarioService;
 
     @PostMapping
-    public ResponseEntity<Void> cadastararUsuario(@RequestBody UsuarioDTO dto){
+    public ResponseEntity<Void> cadastrarUsuario(@RequestBody UsuarioDTO dto){
         usuarioService.cadastrarUsuario(dto);
         return  ResponseEntity.ok().build();
     }
@@ -33,5 +33,13 @@ public class UsuarioController {
     @GetMapping("/{id}")
     public ResponseEntity<UsuarioDTO> listarUsuarioPorId(@PathVariable Long id) {
         return usuarioService.listarPorId(id).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<String> atualizarUsuario(@PathVariable Long id, @RequestBody UsuarioDTO usuarioDto) {
+        if(usuarioService.atualizarUsuario (id, usuarioDto)) {
+            return ResponseEntity.ok("Usuário atualizado com sucesso");
+        }
+        return ResponseEntity.notFound().build();
     }
 }

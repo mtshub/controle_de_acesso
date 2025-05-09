@@ -8,6 +8,7 @@ public record UsuarioDTO(
         Long id,
         String nome,
         String cpf,
+        String telefone,
         LocalDate dataNascimento,
         String email,
         TipoDeUsuario tipoDeUsuario
