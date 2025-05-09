@@ -6,6 +6,8 @@ import com.senai.controle_de_acesso.domain.repositories.curso.AmbienteRepository
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class AmbienteService {
 
@@ -18,5 +20,11 @@ public class AmbienteService {
         ambiente.setNome(dto.nome());
 
         ambienteRepo.save(ambiente);
+    }
+
+    public List<AmbienteDTO> listarAmbiente(){
+        return ambienteRepo.findAll().stream().map(ambiente -> new AmbienteDTO(
+                ambiente.getNome()
+        )).toList();
     }
 }
