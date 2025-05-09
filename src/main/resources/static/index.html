@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <title>CRUD Usuários</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <h1>Cadastro de Usuários</h1>
+
+    <div class="formulario">
+        <h2>Novo Usuário</h2>
+        <input type="number" id="idAcesso" placeholder="ID Acesso">
+        <input type="text" id="nome" placeholder="Nome">
+        <input type="text" id="telefone" placeholder="Telefone">
+        <input type="email" id="email" placeholder="Email">
+        <input type="text" id="foto" placeholder="URL Foto">
+        
+        <div id="btnForm">
+            <button onclick="adicionarUsuario()" id="btnAdd">Adicionar</button>
+            <button id="btnSave" style="display: none;">Salvar</button>
+            <button id="btnCancel" style="display: none;" onclick="cancelarAtualizacao()">Cancelar</button>
+        </div>
+    </div>
+
+    <h2>Lista de Usuários</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>ID Acesso</th>
+                <th>Nome</th>
+                <th>Telefone</th>
+                <th>Email</th>
+                <th>Foto</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody id="tabela-usuarios">
+            <!-- usuários serão inseridos aqui -->
+        </tbody>
+    </table>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
