@@ -27,4 +27,12 @@ public class AmbienteService {
                 ambiente.getNome()
         )).toList();
     }
+
+    public boolean atualizarAmbiente(Long id, AmbienteDTO dto){
+        return ambienteRepo.findById(id).map(ambiente -> {
+            ambiente.setNome(dto.nome());
+            ambienteRepo.save(ambiente);
+            return true;
+        }).orElse(false);
+    }
 }

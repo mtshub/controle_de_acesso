@@ -25,4 +25,12 @@ public class AmbienteController{
     public ResponseEntity<List<AmbienteDTO>> listarAmbiente (){
         return ResponseEntity.ok(ambienteService.listarAmbiente());
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<String> atualizarAmbiente(@PathVariable Long id, @RequestBody AmbienteDTO dto){
+        if (ambienteService.atualizarAmbiente(id, dto)){
+            return ResponseEntity.ok("Ambiente atualizado com sucesso!!");
+        }
+        return ResponseEntity.notFound().build();
+    }
 }
