@@ -5,6 +5,6 @@ import jakarta.persistence.Entity;
 
 @Entity
 @DiscriminatorValue("PROFRESSORES")
-public class Profressor extends Usuario {
+public class Professor extends Usuario {
 
 }

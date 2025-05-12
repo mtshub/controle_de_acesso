@@ -1,7 +1,7 @@
 package com.senai.controle_de_acesso.domain.entities.usuarios.aluno;
 
 import com.senai.controle_de_acesso.domain.entities.curso.UnidadeCurriculares;
-import com.senai.controle_de_acesso.domain.entities.usuarios.Profressor;
+import com.senai.controle_de_acesso.domain.entities.usuarios.Professor;
 import com.senai.controle_de_acesso.domain.enums.StatusDaOcorrencia;
 import com.senai.controle_de_acesso.domain.enums.TipoDeOcorrencia;
 import jakarta.persistence.*;
@@ -30,7 +30,7 @@ public class Ocorrencia {
     private Aluno aluno;
 
     @ManyToOne
-    private Profressor profressorResponsavel;
+    private Professor professorResponsavel;
 
     @ManyToOne
     private UnidadeCurriculares unidadeCurriculares;

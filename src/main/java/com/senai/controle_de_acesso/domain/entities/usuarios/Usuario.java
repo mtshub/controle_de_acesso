@@ -1,6 +1,7 @@
 package com.senai.controle_de_acesso.domain.entities.usuarios;
 
 
+import com.senai.controle_de_acesso.application.dto.UsuarioDTO;
 import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Aluno;
 import com.senai.controle_de_acesso.domain.enums.TipoDeUsuario;
 import jakarta.persistence.*;
@@ -28,6 +29,7 @@ public class Usuario {
     protected String email;
     protected String senha;
     protected String foto;
+    protected boolean status;
 
 
     @ElementCollection(fetch = FetchType.EAGER)
@@ -38,8 +40,34 @@ public class Usuario {
             case Aluno aluno -> TipoDeUsuario.ALUNO;
             case AQV aqv -> TipoDeUsuario.AQV;
             case Coordenador coordenador -> TipoDeUsuario.COORDENADOR;
-            case Profressor profressor -> TipoDeUsuario.PROFRESSOR;
-            default -> throw new IllegalStateException("Tipo de usuário desconhecido: " + this.getClass().getSimpleName());
+            case Professor professor -> TipoDeUsuario.PROFESSOR;
+            default -> throw new IllegalArgumentException("Tipo de suario invalido");
         };
+    }
+
+    public void atualizarUsuario(UsuarioDTO dto) {
+        if(dto.nome() != null && !dto.nome().isBlank()) {
+            this.nome = dto.nome();
+        }
+
+        if(dto.cpf() != null && !dto.cpf().isBlank()) {
+            this.cpf = dto.cpf();
+        }
+
+        if(dto.dataNascimento() != null) {
+            this.dataNascimento = dto.dataNascimento();
+        }
+
+        if(dto.email() != null && !dto.email().isBlank()) {
+            this.email = dto.email();
+        }
+
+        if(dto.telefone() != null && !dto.telefone().isBlank()) {
+            this.telefone = dto.telefone();
+        }
+    }
+
+    public String getStatus() {
+        return status ? "Ativo" : "Inativo";
     }
 }
