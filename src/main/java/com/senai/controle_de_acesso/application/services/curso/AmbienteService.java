@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.stream.Collectors;
 
 @Service
 public class AmbienteService {
@@ -15,35 +16,31 @@ public class AmbienteService {
     @Autowired
     private AmbienteRepository ambienteRepo;
 
-    public void cadastrarAmbiente(AmbienteDTO dto){
-        Ambiente ambiente = new Ambiente();
-
-        ambiente.setNome(dto.nome());
-
-        ambienteRepo.save(ambiente);
+    public void cadastrarAmbiente(AmbienteDTO dto) {
+        ambienteRepo.save(dto.fromDTO());
     }
 
-    public List<AmbienteDTO> listarAmbiente(){
-        return ambienteRepo.findAll().stream().map(ambiente -> new AmbienteDTO(
-                ambiente.getNome()
-        )).toList();
+    public List<AmbienteDTO> listarAmbiente() {
+        return ambienteRepo.findAll()
+                .stream().map(AmbienteDTO::toDTO)
+                .collect(Collectors.toList());
     }
 
-    public Optional <AmbienteDTO> buscarPorId(Long id){
-        return ambienteRepo.findById(id).map(ambiente -> new AmbienteDTO(
-                ambiente.getNome()
-        ));
+    public Optional<AmbienteDTO> buscarPorId(Long id) {
+        return ambienteRepo.findById(id)
+                .map(AmbienteDTO::toDTO);
     }
 
-    public boolean atualizarAmbiente(Long id, AmbienteDTO dto){
+    public boolean atualizarAmbiente(Long id, AmbienteDTO dto) {
         return ambienteRepo.findById(id).map(ambiente -> {
-            ambiente.setNome(dto.nome());
+            Ambiente ambienteAtualizado = dto.fromDTO();
+            ambiente.setNome(ambienteAtualizado.getNome());
             ambienteRepo.save(ambiente);
             return true;
         }).orElse(false);
     }
 
-    public boolean deletarAmbiente(Long id){
+    public boolean deletarAmbiente(Long id) {
         if (ambienteRepo.existsById(id)) {
             ambienteRepo.deleteById(id);
             return true;
