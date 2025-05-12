@@ -2,7 +2,7 @@ package com.senai.controle_de_acesso.domain.entities.turma.horario;
 
 import com.senai.controle_de_acesso.domain.entities.curso.Ambiente;
 import com.senai.controle_de_acesso.domain.entities.curso.UnidadeCurriculares;
-import com.senai.controle_de_acesso.domain.entities.usuarios.Profressor;
+import com.senai.controle_de_acesso.domain.entities.usuarios.Professor;
 import jakarta.persistence.*;
 
 @Entity
@@ -19,7 +19,7 @@ public class Aula {
     private UnidadeCurriculares unidadeCurriculares;
 
     @ManyToOne
-    private Profressor profressor;
+    private Professor professor;
 
     @ManyToOne
     private Ambiente ambiente;

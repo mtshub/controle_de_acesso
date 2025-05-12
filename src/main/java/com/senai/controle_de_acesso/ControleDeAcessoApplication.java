@@ -8,8 +8,5 @@ public class ControleDeAcessoApplication {
 
 	public static void main(String[] args) {
 		SpringApplication.run(ControleDeAcessoApplication.class, args);
-
 	}
-
-
 }
