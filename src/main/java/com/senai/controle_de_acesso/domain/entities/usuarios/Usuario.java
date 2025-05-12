@@ -40,14 +40,18 @@ public class Usuario {
             case Aluno aluno -> TipoDeUsuario.ALUNO;
             case AQV aqv -> TipoDeUsuario.AQV;
             case Coordenador coordenador -> TipoDeUsuario.COORDENADOR;
-            case Profressor profressor -> TipoDeUsuario.PROFRESSOR;
+            case Professor professor -> TipoDeUsuario.PROFESSOR;
             default -> throw new IllegalArgumentException("Tipo de suario invalido");
         };
     }
 
     public void atualizarUsuario(UsuarioDTO dto) {
-        if(!dto.nome().isBlank()) {
+        if(dto.nome() != null && !dto.nome().isBlank()) {
             this.nome = dto.nome();
+        }
+
+        if(dto.cpf() != null && !dto.cpf().isBlank()) {
+            this.cpf = dto.cpf();
         }
 
         if(dto.dataNascimento() != null) {
@@ -61,5 +65,9 @@ public class Usuario {
         if(dto.telefone() != null && !dto.telefone().isBlank()) {
             this.telefone = dto.telefone();
         }
+    }
+
+    public String getStatus() {
+        return status ? "Ativo" : "Inativo";
     }
 }
