@@ -7,6 +7,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.stream.Collectors;
 
 @Service
@@ -15,65 +16,41 @@ public class TurmaService {
     private TurmaRepository turmaRepository;
 
     public void cadastrarTurma(TurmaDTO dto) {
-        Turma turma = new Turma();
-
-        turma.setNome(dto.nome());
-        turma.setPeriodos(dto.periodos());
-        turma.setDataInicial(dto.dataInicial());
-        turma.setHorarioDeEntrada(dto.horarioDeEntrada());
-        turma.setQuantidadeDeSemestres(dto.quantidadeDeSemestres());
-        turma.setQuantidadeDeAulasPorDia(dto.quantidadeDeAulasPorDia());
-
-        turmaRepository.save(turma);
+            turmaRepository.save(dto.fromDTO());
     }
 
-    /*
+    public Optional<TurmaDTO> buscarPorId(Long id) {
+        return turmaRepository.findById(id)
+                .map(TurmaDTO::toDTO);
+    }
 
-    ISSO FOI FEITO PELO GPT ENTAO TO COMENTANDO PRA USAR DE EXEMPLO FUTURAMENTE BLABLABLABLABLABLA
-    public List<TurmaDTO> listarTurmas() {
-        return turmaRepository.findAll().stream()
-                .map(turma -> new TurmaDTO(
-                        turma.getId(),
-                        turma.getNome(),
-                        turma.getPeriodos(),
-                        turma.getDataInicial(),
-                        turma.getHorarioDeEntrada(),
-                        turma.getQuantidadeDeSemestres(),
-                        turma.getQuantidadeDeAulasPorDia()
-                ))
+    public List<TurmaDTO> listarTodas() {
+        return turmaRepository.findByAtivoTrue().stream()
+                .filter(Turma::isAtivo)
+                .map(TurmaDTO::toDTO)
                 .collect(Collectors.toList());
     }
 
-    public TurmaDTO buscarTurmaPorId(Long id) {
-        Turma turma = turmaRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Turma não encontrada"));
 
-        return new TurmaDTO(
-                turma.getId(),
-                turma.getNome(),
-                turma.getPeriodos(),
-                turma.getDataInicial(),
-                turma.getHorarioDeEntrada(),
-                turma.getQuantidadeDeSemestres(),
-                turma.getQuantidadeDeAulasPorDia()
-        );
+    public boolean atualizar(Long id, TurmaDTO dto) {
+        return turmaRepository.findById(id).map(turma -> {
+            turma.setNome(dto.nome());
+            turma.setPeriodos(dto.periodos());
+            turma.setDataInicial(dto.dataInicial());
+            turma.setHorarioDeEntrada(dto.horarioDeEntrada());
+            turma.setQuantidadeDeSemestres(dto.quantidadeDeSemestres());
+            turma.setQuantidadeDeAulasPorDia(dto.quantidadeDeAulasPorDia());
+            turmaRepository.save(turma);
+            return true;
+        }).orElse(false);
     }
 
-    public void atualizarTurma(Long id, TurmaDTO dto) {
-        Turma turma = turmaRepository.findById(id)
-                .orElseThrow(() -> new RuntimeException("Turma não encontrada"));
-
-        turma.setNome(dto.nome());
-        turma.setPeriodos(dto.periodos());
-        turma.setDataInicial(dto.dataInicial());
-        turma.setHorarioDeEntrada(dto.horarioDeEntrada());
-        turma.setQuantidadeDeSemestres(dto.quantidadeDeSemestres());
-        turma.setQuantidadeDeAulasPorDia(dto.quantidadeDeAulasPorDia());
-
-        turmaRepository.save(turma);
+    public boolean deletar(Long id) {
+        return turmaRepository.findById(id).map(turma -> {
+            turma.setAtivo(false); // inativa a turma
+            turmaRepository.save(turma);
+            return true;
+        }).orElse(false);
     }
 
-    public void deletarTurma(Long id) {
-        turmaRepository.deleteById(id);
-    }*/
 }

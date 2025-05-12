@@ -19,8 +19,9 @@ public class Turma {
     private Periodos periodos;
     private String dataInicial;
     private String horarioDeEntrada;
-    private int quantidadeDeSemestres;
-    private int quantidadeDeAulasPorDia;
+    private Integer quantidadeDeSemestres;
+    private Integer quantidadeDeAulasPorDia;
+    private boolean ativo;
 
 
 
