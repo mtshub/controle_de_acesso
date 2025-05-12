@@ -1,7 +1,7 @@
 package com.senai.controle_de_acesso.interface_ui.controllers;
 
 
-import com.senai.controle_de_acesso.application.dto.usuarios.UsuarioDTO;
+import com.senai.controle_de_acesso.application.dto.UsuarioDTO;
 import com.senai.controle_de_acesso.application.services.UsuarioService;
 import com.senai.controle_de_acesso.domain.entities.usuarios.Usuario;
 import com.senai.controle_de_acesso.domain.repositories.UsuarioRepository;
@@ -30,8 +30,6 @@ public class UsuarioController {
         return ResponseEntity.ok(usuarioService.listarUsuarios());
     }
 
-
-    /*
     @GetMapping("/{id}")
     public ResponseEntity<UsuarioDTO> listarUsuarioPorId(@PathVariable Long id) {
         return usuarioService.listarPorId(id).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
@@ -51,5 +49,5 @@ public class UsuarioController {
             return ResponseEntity.ok("Usuario deletado com sucesso!");
         }
         return ResponseEntity.notFound().build();
-    }*/
+    }
 }
