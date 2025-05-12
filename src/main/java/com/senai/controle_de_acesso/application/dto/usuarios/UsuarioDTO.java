@@ -1,4 +1,4 @@
-package com.senai.controle_de_acesso.application.dto;
+package com.senai.controle_de_acesso.application.dto.usuarios;
 
 import com.senai.controle_de_acesso.domain.entities.usuarios.AQV;
 import com.senai.controle_de_acesso.domain.entities.usuarios.Coordenador;
