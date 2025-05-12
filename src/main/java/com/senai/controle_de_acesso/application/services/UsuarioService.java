@@ -31,18 +31,7 @@ public class UsuarioService {
     }
 
     public Optional<UsuarioDTO> listarPorId(Long id) {
-        return usuarioRepository.findById(id).map(
-                usuario -> new UsuarioDTO(
-                        usuario.getId(),
-                        usuario.getNome(),
-                        usuario.getCpf(),
-                        usuario.getTelefone(),
-                        usuario.getDataNascimento(),
-                        usuario.getEmail(),
-                        usuario.getTipoDeUsuario(),
-                        usuario.getStatus()
-                )
-        );
+        return usuarioRepository.findById(id).map(UsuarioDTO::toDTO);
     }
 
     public boolean atualizarUsuario(Long id, UsuarioDTO usuarioDTO) {
