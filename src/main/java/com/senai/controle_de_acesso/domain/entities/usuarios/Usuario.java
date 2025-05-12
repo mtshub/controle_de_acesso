@@ -15,8 +15,6 @@ import java.util.List;
 @DiscriminatorColumn(name = "tipo_usuario", discriminatorType = DiscriminatorType.STRING)
 @Data
 public class Usuario {
-
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     protected Long id;
@@ -43,28 +41,6 @@ public class Usuario {
             case Professor professor -> TipoDeUsuario.PROFESSOR;
             default -> throw new IllegalArgumentException("Tipo de suario invalido");
         };
-    }
-
-    public void atualizarUsuario(UsuarioDTO dto) {
-        if(dto.nome() != null && !dto.nome().isBlank()) {
-            this.nome = dto.nome();
-        }
-
-        if(dto.cpf() != null && !dto.cpf().isBlank()) {
-            this.cpf = dto.cpf();
-        }
-
-        if(dto.dataNascimento() != null) {
-            this.dataNascimento = dto.dataNascimento();
-        }
-
-        if(dto.email() != null && !dto.email().isBlank()) {
-            this.email = dto.email();
-        }
-
-        if(dto.telefone() != null && !dto.telefone().isBlank()) {
-            this.telefone = dto.telefone();
-        }
     }
 
     public String getStatus() {
