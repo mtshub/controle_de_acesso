@@ -45,28 +45,6 @@ public abstract class Usuario {
         };
     }
 
-    public void atualizarUsuario(UsuarioDTO dto) {
-        if(dto.nome() != null && !dto.nome().isBlank()) {
-            this.nome = dto.nome();
-        }
-
-        if(dto.cpf() != null && !dto.cpf().isBlank()) {
-            this.cpf = dto.cpf();
-        }
-
-        if(dto.dataNascimento() != null) {
-            this.dataNascimento = dto.dataNascimento();
-        }
-
-        if(dto.email() != null && !dto.email().isBlank()) {
-            this.email = dto.email();
-        }
-
-        if(dto.telefone() != null && !dto.telefone().isBlank()) {
-            this.telefone = dto.telefone();
-        }
-    }
-
     public String getStatus() {
         return status ? "Ativo" : "Inativo";
     }
