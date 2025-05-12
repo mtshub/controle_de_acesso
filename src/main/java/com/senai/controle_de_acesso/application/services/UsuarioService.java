@@ -1,12 +1,6 @@
 package com.senai.controle_de_acesso.application.services;
 
-import com.senai.controle_de_acesso.application.dto.UsuarioDTO;
-import com.senai.controle_de_acesso.domain.entities.usuarios.AQV;
-import com.senai.controle_de_acesso.domain.entities.usuarios.Coordenador;
-import com.senai.controle_de_acesso.domain.entities.usuarios.Professor;
-import com.senai.controle_de_acesso.domain.entities.usuarios.Usuario;
-import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Aluno;
-import com.senai.controle_de_acesso.domain.enums.TipoDeUsuario;
+import com.senai.controle_de_acesso.application.dto.usuarios.UsuarioDTO;
 import com.senai.controle_de_acesso.domain.repositories.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

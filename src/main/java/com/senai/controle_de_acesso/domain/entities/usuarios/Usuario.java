@@ -1,7 +1,7 @@
 package com.senai.controle_de_acesso.domain.entities.usuarios;
 
 
-import com.senai.controle_de_acesso.application.dto.UsuarioDTO;
+import com.senai.controle_de_acesso.application.dto.usuarios.UsuarioDTO;
 import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Aluno;
 import com.senai.controle_de_acesso.domain.enums.TipoDeUsuario;
 import jakarta.persistence.*;
