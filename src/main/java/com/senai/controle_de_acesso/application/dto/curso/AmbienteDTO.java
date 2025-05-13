@@ -1,5 +1,6 @@
 package com.senai.controle_de_acesso.application.dto.curso;
 
+
 import com.senai.controle_de_acesso.domain.entities.curso.Ambiente;
 
 public record AmbienteDTO(
