@@ -29,6 +29,8 @@ public class Ocorrencia {
     @ManyToOne
     private Aluno aluno;
 
+    private boolean ativo;
+
     @ManyToOne
     private Professor professorResponsavel;
 
