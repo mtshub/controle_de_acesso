@@ -1,7 +1,7 @@
-package com.senai.controle_de_acesso.application.services;
+package com.senai.controle_de_acesso.application.services.usuarios;
 
 import com.senai.controle_de_acesso.application.dto.usuarios.UsuarioDTO;
-import com.senai.controle_de_acesso.domain.repositories.UsuarioRepository;
+import com.senai.controle_de_acesso.domain.repositories.usuarios.UsuarioRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
