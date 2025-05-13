@@ -9,7 +9,7 @@ import java.util.List;
 
 @Entity
 @DiscriminatorValue("alunos")
-
+@Data
 public class Aluno extends Usuario {
 
     @OneToMany(mappedBy = "aluno")

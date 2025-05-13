@@ -16,8 +16,7 @@ public record AlunoDTO(
         String telefone,
         LocalDate dataNascimento,
         String email,
-        TipoDeUsuario tipoDeUsuario,
-        String Status,
+        String status,
         List<Ocorrencia> ocorrencias,
         List<Justificativa> justificativas,
         List<SubTurma> subTurmas
@@ -32,11 +31,28 @@ public record AlunoDTO(
                 aluno.getTelefone(),
                 aluno.getDataNascimento(),
                 aluno.getEmail(),
-                aluno.getTipoDeUsuario(),
-                aluno.getStatus()
+                aluno.getStatus(),
+                aluno.getOcorrencias(),
+                aluno.getJustificativas(),
+                aluno.getSubTurmas()
+        );
+    }
 
+    public Aluno fromDTO() {
+        Aluno aluno = new Aluno();
 
-                );
+        aluno.setId(id);
+        aluno.setNome(nome);
+        aluno.setCpf(cpf);
+        aluno.setTelefone(telefone);
+        aluno.setDataNascimento(dataNascimento);
+        aluno.setEmail(email);
+        aluno.setStatus(true);
+        aluno.setOcorrencias(ocorrencias);
+        aluno.setJustificativas(justificativas);
+        aluno.setSubTurmas(subTurmas);
+        return aluno;
+
     }
 }
 
