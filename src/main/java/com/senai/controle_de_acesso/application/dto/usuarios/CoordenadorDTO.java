@@ -10,7 +10,7 @@ public record CoordenadorDTO(
         String telefone,
         LocalDate dataNascimento,
         String email,
-        String Status
+        String status
 ) {
     public static CoordenadorDTO toDTO(Coordenador coordenador){
         return new CoordenadorDTO(
@@ -32,6 +32,7 @@ public record CoordenadorDTO(
         coordenador.setDataNascimento(dataNascimento);
         coordenador.setEmail(email);
         coordenador.setStatus(true);
+
         return coordenador;
     }
 }
