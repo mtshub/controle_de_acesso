@@ -1,11 +1,11 @@
 package com.senai.controle_de_acesso.domain.entities.usuarios;
 
 
-import com.senai.controle_de_acesso.application.dto.usuarios.UsuarioDTO;
 import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Aluno;
 import com.senai.controle_de_acesso.domain.enums.TipoDeUsuario;
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.Getter;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -31,7 +31,6 @@ public abstract class Usuario {
     protected String foto;
     protected boolean status;
 
-
     @ElementCollection(fetch = FetchType.EAGER)
     protected List<String> permissoes;
 
@@ -45,7 +44,7 @@ public abstract class Usuario {
         };
     }
 
-    public String getStatus() {
+    public String getTipoStatus() {
         return status ? "Ativo" : "Inativo";
     }
 }

@@ -19,14 +19,14 @@ public class UsuarioService {
         usuarioRepository.save(dto.fromDTO());
     }
 
-    public List<UsuarioDTO> listarUsuarios() {
-        return usuarioRepository.findAll().stream()
+    public List<UsuarioDTO> listarUsuariosAtivos() {
+        return usuarioRepository.findAllByStatusTrue().stream()
                 .map(UsuarioDTO::toDTO)
                 .collect(Collectors.toList());
     }
 
-    public Optional<UsuarioDTO> listarPorId(Long id) {
-        return usuarioRepository.findById(id).map(UsuarioDTO::toDTO);
+    public Optional<UsuarioDTO> listarPorIdAtivo(Long id) {
+        return usuarioRepository.findById(id).filter(Usuario::isStatus).map(UsuarioDTO::toDTO);
     }
 
     public boolean atualizarUsuario(Long id, UsuarioDTO usuarioDTO) {
