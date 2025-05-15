@@ -1,4 +1,11 @@
 package com.senai.controle_de_acesso.domain.repositories.usuarios.aluno;
 
-public interface OcorrenciaRepository {
+import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Ocorrencia;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.List;
+
+public interface OcorrenciaRepository extends JpaRepository {
+    List<Ocorrencia> findByAtivoTrue();
+
 }
