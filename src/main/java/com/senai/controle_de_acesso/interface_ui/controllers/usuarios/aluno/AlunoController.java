@@ -22,23 +22,29 @@ public class AlunoController {
 
     @GetMapping("/{id}")
     public ResponseEntity<AlunoDTO> buscarPorId(@PathVariable Long id) {
-        return alunoService.buscarPorId(id)
+        return alunoService.listarPorId(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
     @GetMapping
-    public ResponseEntity<List<AlunoDTO>> listarTodas() {
-        return ResponseEntity.ok(alunoService.listarTodas());
+    public ResponseEntity<List<AlunoDTO>> listarTodos() {
+        return ResponseEntity.ok(alunoService.listarUsuarios());
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Void> deletar(@PathVariable Long id) {
-        if (alunoService.deletar(id)) {
+    public ResponseEntity<Void> atualizarAluno(@PathVariable Long id, @RequestBody AlunoDTO dto) {
+        if (alunoService.atualizarAluno(id, dto)) {
             return ResponseEntity.ok().build();
         }
         return ResponseEntity.notFound().build();
     }
 
-
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deletarAluno(@PathVariable Long id) {
+        if (alunoService.deletarAluno(id)) {
+            return ResponseEntity.ok().build();
+        }
+        return ResponseEntity.notFound().build();
+    }
 }

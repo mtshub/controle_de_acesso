@@ -40,18 +40,18 @@ public record AlunoDTO(
 
     public Aluno fromDTO() {
         Aluno aluno = new Aluno();
-
         aluno.setId(id);
         aluno.setNome(nome);
         aluno.setCpf(cpf);
         aluno.setTelefone(telefone);
         aluno.setDataNascimento(dataNascimento);
         aluno.setEmail(email);
-        aluno.setStatus(true);
+        aluno.setStatus("true".equalsIgnoreCase(status)); // Corrigido para tratar string
         aluno.setOcorrencias(ocorrencias);
         aluno.setJustificativas(justificativas);
         aluno.setSubTurmas(subTurmas);
         return aluno;
+
 
     }
 }
