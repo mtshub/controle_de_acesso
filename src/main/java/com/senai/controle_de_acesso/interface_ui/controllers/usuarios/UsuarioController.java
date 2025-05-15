@@ -1,8 +1,8 @@
-package com.senai.controle_de_acesso.interface_ui.controllers;
+package com.senai.controle_de_acesso.interface_ui.controllers.usuarios;
 
 
 import com.senai.controle_de_acesso.application.dto.usuarios.UsuarioDTO;
-import com.senai.controle_de_acesso.application.services.UsuarioService;
+import com.senai.controle_de_acesso.application.services.usuarios.UsuarioService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
