@@ -29,6 +29,7 @@ public abstract class Usuario {
     protected String email;
     protected String senha;
     protected String foto;
+    @Column(name = "status")
     protected boolean status;
 
     @ElementCollection(fetch = FetchType.EAGER)
