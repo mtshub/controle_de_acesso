@@ -35,7 +35,7 @@ public record UsuarioDTO(
                 usuario.getDataNascimento(),
                 usuario.getEmail(),
                 tipoUsuario,
-                usuario.getStatus()
+                usuario.getTipoStatus()
         );
     }
 

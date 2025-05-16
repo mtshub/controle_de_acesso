@@ -22,13 +22,13 @@ public class UsuarioController {
     }
 
     @GetMapping
-    public ResponseEntity<List<UsuarioDTO>> listarUsuarios() {
-        return ResponseEntity.ok(usuarioService.listarUsuarios());
+    public ResponseEntity<List<UsuarioDTO>> listarUsuariosAtivos() {
+        return ResponseEntity.ok(usuarioService.listarUsuariosAtivos());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<UsuarioDTO> listarUsuarioPorId(@PathVariable Long id) {
-        return usuarioService.listarPorId(id).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
+    public ResponseEntity<UsuarioDTO> listarUsuarioPorIdAtivo(@PathVariable Long id) {
+        return usuarioService.listarPorIdAtivo(id).map(ResponseEntity::ok).orElse(ResponseEntity.notFound().build());
     }
 
     @PutMapping("/{id}")
