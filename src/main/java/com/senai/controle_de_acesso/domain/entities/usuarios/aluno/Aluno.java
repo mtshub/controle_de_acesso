@@ -2,19 +2,21 @@ package com.senai.controle_de_acesso.domain.entities.usuarios.aluno;
 
 import com.senai.controle_de_acesso.domain.entities.turma.SubTurma;
 import com.senai.controle_de_acesso.domain.entities.usuarios.Usuario;
-import jakarta.persistence.*;
-import lombok.*;
+import jakarta.persistence.DiscriminatorValue;
+import jakarta.persistence.Entity;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OneToMany;
+import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
 
 import java.util.List;
 
+@EqualsAndHashCode(callSuper = true)
 @Entity
 @DiscriminatorValue("alunos")
 @Data
 public class Aluno extends Usuario {
-
-    private Boolean ativo;
-
-
     @OneToMany(mappedBy = "aluno")
     private List<Ocorrencia> ocorrencias;
 
@@ -24,4 +26,3 @@ public class Aluno extends Usuario {
     @ManyToMany
     private List<SubTurma> subTurmas;
 }
-

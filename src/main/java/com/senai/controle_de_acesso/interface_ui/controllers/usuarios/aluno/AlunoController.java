@@ -29,7 +29,7 @@ public class AlunoController {
 
     @GetMapping
     public ResponseEntity<List<AlunoDTO>> listarTodos() {
-        return ResponseEntity.ok(alunoService.listarUsuarios());
+        return ResponseEntity.ok(alunoService.listarAlunos());
     }
 
     @PutMapping("/{id}")

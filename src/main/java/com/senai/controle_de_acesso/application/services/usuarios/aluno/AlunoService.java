@@ -1,7 +1,6 @@
 package com.senai.controle_de_acesso.application.services.usuarios.aluno;
 
 import com.senai.controle_de_acesso.application.dto.usuarios.aluno.AlunoDTO;
-import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Aluno;
 import com.senai.controle_de_acesso.domain.repositories.usuarios.aluno.AlunoRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -19,15 +18,15 @@ public class AlunoService {
         alunoRepository.save(dto.fromDTO());
     }
 
-    public List<AlunoDTO> listarUsuarios() {
-        return alunoRepository.findAll().stream() // Usando findAll() em vez de findByAtivoTrue()
+    public List<AlunoDTO> listarAlunos() {
+        return alunoRepository.findByStatusTrue().stream() // Usando findAll() em vez de findByAtivoTrue()
                 .map(AlunoDTO::toDTO)
                 .collect(Collectors.toList());
     }
 
     public Optional<AlunoDTO> listarPorId(Long id) {
         return alunoRepository.findById(id)
-                .map(AlunoDTO::toDTO); // Removeu a verificação de ativo para não depender de isAtivo()
+                .map(AlunoDTO::toDTO);// Removeu a verificação de ativo para não depender de isAtivo()
     }
 
     public boolean atualizarAluno(Long id, AlunoDTO alunoDTO) {
