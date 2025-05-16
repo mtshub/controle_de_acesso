@@ -49,7 +49,7 @@ public class UsuarioService {
         ).orElse(false);
     }
 
-    public void atualizarInformacoes(Usuario usuario, UsuarioDTO dto) {
+    private void atualizarInformacoes(Usuario usuario, UsuarioDTO dto) {
         if(dto.nome() != null && !dto.nome().isBlank()) {
             usuario.setNome(dto.nome());
         }

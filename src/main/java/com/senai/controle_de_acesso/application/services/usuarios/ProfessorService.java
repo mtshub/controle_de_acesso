@@ -49,7 +49,7 @@ public class ProfessorService {
         ).orElse(false);
     }
 
-    public void atualizarInformacoes(Professor prof, ProfessorDTO dto) {
+    private void atualizarInformacoes(Professor prof, ProfessorDTO dto) {
         if(dto.nome() != null && !dto.nome().isBlank()) {
             prof.setNome(dto.nome());
         }
