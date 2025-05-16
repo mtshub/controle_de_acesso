@@ -1,7 +1,7 @@
-package com.senai.controle_de_acesso.interface_ui.controllers;
+package com.senai.controle_de_acesso.interface_ui.controllers.usuarios;
 
 import com.senai.controle_de_acesso.application.dto.usuarios.CoordenadorDTO;
-import com.senai.controle_de_acesso.application.services.CoordenadorService;
+import com.senai.controle_de_acesso.application.services.usuarios.CoordenadorService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -33,7 +33,7 @@ public class CoordenandorController {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<Void> atualizarCoordenador(@PathVariable Long id, CoordenadorDTO dto){
+    public ResponseEntity<Void> atualizarCoordenador(@PathVariable Long id, @RequestBody  CoordenadorDTO dto){
         if (service.atualizarCoordenador(id, dto)) {
             return ResponseEntity.ok().build();
         }

@@ -1,4 +1,4 @@
-package com.senai.controle_de_acesso.domain.repositories;
+package com.senai.controle_de_acesso.domain.repositories.usuarios;
 
 import com.senai.controle_de_acesso.domain.entities.usuarios.Coordenador;
 import org.springframework.data.jpa.repository.JpaRepository;

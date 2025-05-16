@@ -19,7 +19,7 @@ public record CoordenadorDTO(
                 coordenador.getTelefone(),
                 coordenador.getDataNascimento(),
                 coordenador.getEmail(),
-                coordenador.getStatus()
+                coordenador.getTipoStatus()
         );
     }
 
