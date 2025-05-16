@@ -3,6 +3,7 @@ package com.senai.controle_de_acesso.domain.entities.curso;
 import com.senai.controle_de_acesso.domain.entities.usuarios.Professor;
 import jakarta.persistence.*;
 
+
 import java.util.List;
 import java.util.Map;
 

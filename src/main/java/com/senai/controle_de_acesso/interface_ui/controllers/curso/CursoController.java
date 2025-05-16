@@ -1,6 +1,7 @@
 package com.senai.controle_de_acesso.interface_ui.controllers.curso;
 
 import com.senai.controle_de_acesso.application.dto.curso.CursoDTO;
+import com.senai.controle_de_acesso.application.services.curso.CursoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -8,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
 @RestController
-@RequestMapping("/cursos")
+@RequestMapping("/curso")
 public class CursoController {
 
     @Autowired
