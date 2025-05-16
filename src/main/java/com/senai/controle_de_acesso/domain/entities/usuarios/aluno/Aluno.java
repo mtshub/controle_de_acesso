@@ -12,6 +12,9 @@ import java.util.List;
 @Data
 public class Aluno extends Usuario {
 
+    private Boolean ativo;
+
+
     @OneToMany(mappedBy = "aluno")
     private List<Ocorrencia> ocorrencias;
 
@@ -19,5 +22,6 @@ public class Aluno extends Usuario {
     private List<Justificativa> justificativas;
 
     @ManyToMany
-    private  List<SubTurma> subTurmas;
+    private List<SubTurma> subTurmas;
 }
+
