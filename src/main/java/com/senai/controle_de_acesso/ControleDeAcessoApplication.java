@@ -8,7 +8,6 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 public class ControleDeAcessoApplication {
 
 	public static void main(String[] args) {
-		MqttSubscriber.iniciarMqtt();
 		SpringApplication.run(ControleDeAcessoApplication.class, args);
 	}
 }
