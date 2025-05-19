@@ -10,6 +10,7 @@ import java.util.List;
 
 public record AlunoDTO(
         Long id,
+        String idAcesso,
         String nome,
         String cpf,
         String telefone,
@@ -23,6 +24,7 @@ public record AlunoDTO(
     public static AlunoDTO toDTO(Aluno aluno) {
         return new AlunoDTO(
                 aluno.getId(),
+                aluno.getIdAcesso(),
                 aluno.getNome(),
                 aluno.getCpf(),
                 aluno.getTelefone(),
@@ -38,6 +40,7 @@ public record AlunoDTO(
     public Aluno fromDTO() {
         Aluno aluno = new Aluno(); // Declaração do objeto aluno
         aluno.setId(id);
+        aluno.setIdAcesso(idAcesso);
         aluno.setNome(nome);
         aluno.setCpf(cpf);
         aluno.setTelefone(telefone);
