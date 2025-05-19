@@ -6,6 +6,7 @@ import java.time.LocalDate;
 
 public record ProfessorDTO(
         Long id,
+        String idAcesso,
         String nome,
         String cpf,
         String telefone,
@@ -17,6 +18,7 @@ public record ProfessorDTO(
     public static ProfessorDTO toDTO(Professor prof) {
         return new ProfessorDTO(
                 prof.getId(),
+                prof.getIdAcesso(),
                 prof.getNome(),
                 prof.getCpf(),
                 prof.getTelefone(),
@@ -31,13 +33,13 @@ public record ProfessorDTO(
         Professor prof = new Professor();
 
         prof.setId(id);
+        prof.setIdAcesso(idAcesso);
         prof.setNome(nome);
         prof.setCpf(cpf);
         prof.setEmail(email);
         prof.setDataNascimento(dataNascimento);
         prof.setTelefone(telefone);
         prof.setStatus(true);
-        prof.setIdAcesso("");
         prof.setSenha("");
         return prof;
     }

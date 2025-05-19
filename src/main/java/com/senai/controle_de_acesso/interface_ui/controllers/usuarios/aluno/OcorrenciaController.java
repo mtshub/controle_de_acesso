@@ -51,4 +51,9 @@ public class OcorrenciaController {
         }
         return ResponseEntity.notFound().build();
     }
+
+    public void processarMqtt(String idAcesso){
+        System.out.println(idAcesso);
+        ocorrenciaService.criarOcorrenciaAtraso(idAcesso);
+    }
 }

@@ -1,7 +1,11 @@
 package com.senai.controle_de_acesso.application.services.usuarios.aluno;
 
 import com.senai.controle_de_acesso.application.dto.usuarios.aluno.OcorrenciaDTO;
+import com.senai.controle_de_acesso.domain.entities.usuarios.Usuario;
+import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Aluno;
 import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Ocorrencia;
+import com.senai.controle_de_acesso.domain.enums.TipoDeUsuario;
+import com.senai.controle_de_acesso.domain.repositories.usuarios.UsuarioRepository;
 import com.senai.controle_de_acesso.domain.repositories.usuarios.aluno.OcorrenciaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -14,6 +18,9 @@ import java.util.stream.Collectors;
 public class OcorrenciaService {
     @Autowired
     private OcorrenciaRepository ocorrenciaRepository;
+
+    @Autowired
+    private UsuarioRepository usuarioRepository;
 
     public void cadastrarOcorrencia(OcorrenciaDTO dto) {
         ocorrenciaRepository.save(dto.fromDTO());
@@ -52,8 +59,14 @@ public class OcorrenciaService {
                     return true;
         }).orElse(false);
     }
+
+    public void criarOcorrenciaAtraso(String idAcesso) {
+        Optional<Usuario> usuarioOpt = usuarioRepository.findByidAcesso(idAcesso);
+
+        if (usuarioOpt.isPresent()){
+            if (usuarioOpt.get() instanceof Aluno){
+                System.out.println("É aluno fih");
+            }
+        }
+    }
 }
-
-
-
-
