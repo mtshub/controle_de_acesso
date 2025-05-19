@@ -1,7 +1,10 @@
 package com.senai.controle_de_acesso.application.services.usuarios.aluno;
 
 import com.senai.controle_de_acesso.application.dto.usuarios.aluno.OcorrenciaDTO;
+import com.senai.controle_de_acesso.domain.entities.usuarios.Usuario;
+import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Aluno;
 import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Ocorrencia;
+import com.senai.controle_de_acesso.domain.repositories.usuarios.UsuarioRepository;
 import com.senai.controle_de_acesso.domain.repositories.usuarios.aluno.OcorrenciaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -15,6 +18,9 @@ public class OcorrenciaService {
     @Autowired
     private OcorrenciaRepository ocorrenciaRepository;
 
+    @Autowired
+    private UsuarioRepository usuarioRepository;
+
     public void cadastrarOcorrencia(OcorrenciaDTO dto) {
         ocorrenciaRepository.save(dto.fromDTO());
     }
@@ -22,7 +28,6 @@ public class OcorrenciaService {
     public Optional<OcorrenciaDTO> buscarPorId(Long id) {
         return ocorrenciaRepository.findById(id).map(OcorrenciaDTO::toDTO);
     }
-
 
 
     public List<OcorrenciaDTO> listarTodas() {
@@ -51,6 +56,17 @@ public class OcorrenciaService {
                     ocorrenciaRepository.save(ocorrencia);
                     return true;
         }).orElse(false);
+    }
+
+
+    public String criarOcorrenciaDeAtraso(String idAcesso){
+        Optional<Usuario> usuarioOpt = usuarioRepository.findByIdAcesso(idAcesso);
+
+        if (usuarioOpt.isPresent()){
+            if(usuarioOpt.get() instanceof Aluno aluno){
+                System.out.println("É UM ALUNO");
+            }
+       } return
     }
 }
 
