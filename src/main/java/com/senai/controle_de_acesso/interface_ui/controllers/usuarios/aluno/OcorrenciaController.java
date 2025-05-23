@@ -11,6 +11,7 @@ import java.util.List;
 @RestController
 @RequestMapping("/ocorrencia")
 public class OcorrenciaController {
+
     @Autowired
     OcorrenciaService ocorrenciaService;
 
@@ -52,8 +53,8 @@ public class OcorrenciaController {
         return ResponseEntity.notFound().build();
     }
 
-    public void processarMqtt(String idAcesso){
+    public void processarMqtt(String idAcesso) {
         System.out.println(idAcesso);
-        ocorrenciaService.criarOcorrenciaAtraso(idAcesso);
+        ocorrenciaService.criarOcorrenciaDeAtraso(idAcesso);
     }
 }

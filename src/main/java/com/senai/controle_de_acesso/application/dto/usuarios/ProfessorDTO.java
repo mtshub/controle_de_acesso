@@ -33,13 +33,13 @@ public record ProfessorDTO(
         Professor prof = new Professor();
 
         prof.setId(id);
-        prof.setIdAcesso(idAcesso);
         prof.setNome(nome);
         prof.setCpf(cpf);
         prof.setEmail(email);
         prof.setDataNascimento(dataNascimento);
         prof.setTelefone(telefone);
         prof.setStatus(true);
+        prof.setIdAcesso(idAcesso);
         prof.setSenha("");
         return prof;
     }

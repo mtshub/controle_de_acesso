@@ -13,7 +13,7 @@ public class MqttSubscriber {
     private static final String TOPICO = "catraca/rfid";
 
     @Autowired
-    private OcorrenciaController ocorrenciaController;
+    private OcorrenciaController ocController;
 
     @PostConstruct
     public void iniciarMqtt() {
@@ -22,7 +22,7 @@ public class MqttSubscriber {
             client.connect();
             client.subscribe(TOPICO, (topic, msg) -> {
                 String payload = new String(msg.getPayload());
-                ocorrenciaController.processarMqtt(payload);
+                ocController.processarMqtt(payload);
             });
             System.out.println("Inscrito no tópico MQTT: " + TOPICO);
         } catch (MqttException e) {
@@ -30,3 +30,4 @@ public class MqttSubscriber {
         }
     }
 }
+

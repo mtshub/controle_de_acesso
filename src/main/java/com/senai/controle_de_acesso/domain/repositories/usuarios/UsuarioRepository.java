@@ -8,6 +8,6 @@ import java.util.Optional;
 
 public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
     List<Usuario> findAllByStatusTrue();
-    Optional<Usuario> findByidAcesso(String idAcesso);
+    Optional<Usuario> findByIdAcesso(String idAcesso);
 }
 
