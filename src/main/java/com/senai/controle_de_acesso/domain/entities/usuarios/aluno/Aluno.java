@@ -9,9 +9,8 @@ import lombok.ToString;
 
 import java.util.List;
 
-@EqualsAndHashCode(callSuper = true)
 @Entity
-@DiscriminatorValue("alunos")
+@DiscriminatorValue("ALUNO")
 @Data
 public class Aluno extends Usuario {
     @OneToMany(mappedBy = "aluno")

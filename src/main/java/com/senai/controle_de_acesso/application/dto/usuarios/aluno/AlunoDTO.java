@@ -19,7 +19,7 @@ public record AlunoDTO(
         String status,
         List<Ocorrencia> ocorrencias,
         List<Justificativa> justificativas,
-        List<SubTurma> subTurmas
+        SubTurma subTurma
 ) {
     public static AlunoDTO toDTO(Aluno aluno) {
         return new AlunoDTO(
@@ -33,7 +33,7 @@ public record AlunoDTO(
                 aluno.getTipoStatus(),  // Alterado para isStatus()
                 aluno.getOcorrencias(),
                 aluno.getJustificativas(),
-                aluno.getSubTurmas()
+                aluno.getSubTurma()
         );
     }
 
@@ -49,7 +49,7 @@ public record AlunoDTO(
         aluno.setStatus(true);
         aluno.setOcorrencias(ocorrencias);
         aluno.setJustificativas(justificativas);
-        aluno.setSubTurmas(subTurmas);
+        aluno.setSubTurma(subTurma);
         return aluno;
     }
 }

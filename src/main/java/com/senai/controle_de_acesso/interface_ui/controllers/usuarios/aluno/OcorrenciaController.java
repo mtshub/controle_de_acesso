@@ -44,15 +44,6 @@ public class OcorrenciaController {
 
     }
 
-
-    @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletar(@PathVariable Long id){
-        if (ocorrenciaService.deletar(id)){
-            return ResponseEntity.ok().build();
-        }
-        return ResponseEntity.notFound().build();
-    }
-
     public void processarMqtt(String idAcesso) {
         System.out.println(idAcesso);
         ocorrenciaService.criarOcorrenciaDeAtraso(idAcesso);

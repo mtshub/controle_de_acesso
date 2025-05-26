@@ -1,6 +1,6 @@
 package com.senai.controle_de_acesso.application.dto.turma.horarios;
 
-import com.senai.controle_de_acesso_spring.domain.entity.turma.horarios.Aula;
+import com.senai.controle_de_acesso.domain.entities.turma.horario.Aula;
 
 public record AulaDTO(
         Long id,

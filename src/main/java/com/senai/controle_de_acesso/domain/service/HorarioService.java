@@ -1,5 +1,7 @@
 package com.senai.controle_de_acesso.domain.service;
 
+import com.senai.controle_de_acesso.application.dto.turma.horarios.AulaDTO;
+import com.senai.controle_de_acesso.application.dto.turma.horarios.AulasDoDiaDTO;
 import com.senai.controle_de_acesso.domain.entities.turma.Semestre;
 import com.senai.controle_de_acesso.domain.entities.turma.horario.*;
 import com.senai.controle_de_acesso.domain.enums.DiasSemanais;
@@ -62,15 +64,14 @@ public class HorarioService {
         return horario;
     }
 
-
     @Transactional
-    public void preencherHorario(HorarioBase horario, List<AulasDoDia> aulasDoDiaDTO) {
+    public void preencherHorario(HorarioBase horario, List<AulasDoDiaDTO> aulasDoDiaDTO) {
 
         for (int i = 0; i < aulasDoDiaDTO.size(); i++) {
-            AulasDoDia aulasDoDiaDTOAtualizada = aulasDoDiaDTO.get(i);
+            AulasDoDiaDTO aulasDoDiaDTOAtualizada = aulasDoDiaDTO.get(i);
             AulasDoDia aulasDoDiaExistente = horario.getListaDeAulasDoDia().get(i);
 
-            aulasDoDiaExistente.setDiaDaSemana(aulasDoDiaDTOAtualizada.getDiaDaSemana());
+            aulasDoDiaExistente.setDiaDaSemana(aulasDoDiaDTOAtualizada.diaDaSemana());
 
             List<Aula> aulasExistentes = aulasDoDiaExistente.getAulas();
 
@@ -104,7 +105,4 @@ public class HorarioService {
             }
         }
     }
-
-
-
 }

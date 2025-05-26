@@ -4,6 +4,6 @@ import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 
 @Entity
-@DiscriminatorValue("Coordenacao")
+@DiscriminatorValue("COORDENADOR")
 public class Coordenador extends Usuario{
 }

@@ -1,6 +1,6 @@
 package com.senai.controle_de_acesso.application.dto.usuarios;
+
 import com.senai.controle_de_acesso.domain.entities.usuarios.Professor;
-import com.senai.controle_de_acesso.domain.enums.TipoDeUsuario;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -12,6 +12,7 @@ public record ProfessorDTO(
         String nome,
         String cpf,
         LocalDate dataNascimento,
+        String telefone,
         String email
 ) {
     public static ProfessorDTO toDTO(Professor prof) {
@@ -21,6 +22,7 @@ public record ProfessorDTO(
                 prof.getNome(),
                 prof.getCpf(),
                 prof.getDataNascimento(),
+                prof.getTelefone(),
                 prof.getEmail()
         );
     }
@@ -32,7 +34,7 @@ public record ProfessorDTO(
                 nome,
                 cpf,
                 dataNascimento,
-                null,
+                telefone,
                 email,
                 "",
                 null,
@@ -40,5 +42,4 @@ public record ProfessorDTO(
                 new ArrayList<>()
         );
     }
-
 }

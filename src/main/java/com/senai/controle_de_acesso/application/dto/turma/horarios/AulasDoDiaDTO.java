@@ -1,13 +1,13 @@
 package com.senai.controle_de_acesso.application.dto.turma.horarios;
 
-import com.senai.controle_de_acesso_spring.domain.entity.turma.horarios.AulasDoDia;
-import com.senai.controle_de_acesso_spring.domain.enuns.DiasDaSemana;
+import com.senai.controle_de_acesso.domain.entities.turma.horario.AulasDoDia;
+import com.senai.controle_de_acesso.domain.enums.DiasSemanais;
 
 import java.util.List;
 
 public record AulasDoDiaDTO(
         Long id,
-        DiasDaSemana diaDaSemana,
+        DiasSemanais diaDaSemana,
         List<AulaDTO> aulas
 ) {
     public static AulasDoDiaDTO toDTO(AulasDoDia d) {
