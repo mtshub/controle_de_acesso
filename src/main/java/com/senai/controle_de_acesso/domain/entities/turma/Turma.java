@@ -5,6 +5,9 @@ import com.senai.controle_de_acesso.domain.enums.Periodos;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.List;
 
 @Entity
@@ -15,20 +18,17 @@ public class Turma {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    private String nome;
+    private String siglaDaTurma;
     private Periodos periodos;
-    private String dataInicial;
-    private String horarioDeEntrada;
+    private LocalDate dataInicial;
+    private LocalTime horarioDeEntrada;
     private Integer quantidadeDeSemestres;
     private Integer quantidadeDeAulasPorDia;
-    private boolean ativo;
-
-
 
     @ManyToOne
     private Curso curso;
 
-    @OneToMany
+    @OneToMany(mappedBy = "turma", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<SubTurma> subTurmas;
 
 }

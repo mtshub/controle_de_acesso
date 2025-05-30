@@ -1,19 +1,20 @@
 package com.senai.controle_de_acesso.domain.enums;
 
 public enum Periodos {
-    MANHA(""),
-    TARDE(""),
-    NOITE("");
+    MANHA("M"),
+    TARDE("T"),
+    NOITE("N"),
+    INTEGRAL("I");
 
 
 
-    private final String descricao;
+    private final String sigla;
 
-    Periodos(String descricao) {
-        this.descricao = descricao;
+    Periodos(String sigla) {
+        this.sigla = sigla;
     }
 
-    public String getDescricao() {
-        return descricao;
+    public String getSigla() {
+        return sigla;
     }
 }

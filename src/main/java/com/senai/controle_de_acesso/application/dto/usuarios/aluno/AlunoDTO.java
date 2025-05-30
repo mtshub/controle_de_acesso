@@ -10,6 +10,7 @@ import java.util.List;
 
 public record AlunoDTO(
         Long id,
+        String idAcesso,
         String nome,
         String cpf,
         String telefone,
@@ -18,11 +19,12 @@ public record AlunoDTO(
         String status,
         List<Ocorrencia> ocorrencias,
         List<Justificativa> justificativas,
-        List<SubTurma> subTurmas
+        SubTurma subTurma
 ) {
     public static AlunoDTO toDTO(Aluno aluno) {
         return new AlunoDTO(
                 aluno.getId(),
+                aluno.getIdAcesso(),
                 aluno.getNome(),
                 aluno.getCpf(),
                 aluno.getTelefone(),
@@ -31,13 +33,14 @@ public record AlunoDTO(
                 aluno.getTipoStatus(),  // Alterado para isStatus()
                 aluno.getOcorrencias(),
                 aluno.getJustificativas(),
-                aluno.getSubTurmas()
+                aluno.getSubTurma()
         );
     }
 
     public Aluno fromDTO() {
         Aluno aluno = new Aluno(); // Declaração do objeto aluno
         aluno.setId(id);
+        aluno.setIdAcesso(idAcesso);
         aluno.setNome(nome);
         aluno.setCpf(cpf);
         aluno.setTelefone(telefone);
@@ -46,7 +49,7 @@ public record AlunoDTO(
         aluno.setStatus(true);
         aluno.setOcorrencias(ocorrencias);
         aluno.setJustificativas(justificativas);
-        aluno.setSubTurmas(subTurmas);
+        aluno.setSubTurma(subTurma);
         return aluno;
     }
 }

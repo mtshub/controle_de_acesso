@@ -35,10 +35,12 @@ public class CursoController {
 
     @PutMapping("/{id}")
     public ResponseEntity<String> atualizarCurso(@PathVariable Long id, @RequestBody CursoDTO dto) {
-        if (cursoService.atualizarCurso(id, dto)) {
-            return ResponseEntity.ok("Curso atualizado com sucesso!!");
+        try {
+            cursoService.atualizarCurso(id, dto);
+            return ResponseEntity.ok().build();
+        } catch (RuntimeException e) {
+            return ResponseEntity.notFound().build();
         }
-        return ResponseEntity.notFound().build();
     }
 
     @DeleteMapping("/{id}")

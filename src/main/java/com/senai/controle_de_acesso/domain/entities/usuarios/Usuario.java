@@ -4,8 +4,10 @@ package com.senai.controle_de_acesso.domain.entities.usuarios;
 import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Aluno;
 import com.senai.controle_de_acesso.domain.enums.TipoDeUsuario;
 import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
 import lombok.Data;
 import lombok.Getter;
+import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -13,7 +15,9 @@ import java.util.List;
 @Entity
 @Inheritance(strategy = InheritanceType.SINGLE_TABLE)
 @DiscriminatorColumn(name = "tipo_usuario", discriminatorType = DiscriminatorType.STRING)
+@AllArgsConstructor
 @Data
+@NoArgsConstructor
 public abstract class Usuario {
 
 
@@ -23,7 +27,7 @@ public abstract class Usuario {
 
     protected String idAcesso;
     protected String nome;
-    protected String cpf;
+    protected String cpf; //usar como login
     protected LocalDate dataNascimento;
     protected String telefone;
     protected String email;
