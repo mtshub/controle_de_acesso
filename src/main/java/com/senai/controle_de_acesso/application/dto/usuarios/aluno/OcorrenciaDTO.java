@@ -1,8 +1,5 @@
 package com.senai.controle_de_acesso.application.dto.usuarios.aluno;
 
-import com.senai.controle_de_acesso.domain.entities.curso.UnidadeCurriculares;
-import com.senai.controle_de_acesso.domain.entities.usuarios.Professor;
-import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Aluno;
 import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Ocorrencia;
 import com.senai.controle_de_acesso.domain.enums.StatusDaOcorrencia;
 import com.senai.controle_de_acesso.domain.enums.TipoDeOcorrencia;
@@ -16,10 +13,8 @@ public record OcorrenciaDTO(
         StatusDaOcorrencia status,
         LocalDateTime dataHoraCriacao,
         LocalDateTime dataHoraConclusao,
-        Aluno aluno,
-        boolean ativo,
-        Professor professorResponsavel,
-        UnidadeCurriculares unidadeCurriculares
+        Long alunoId,
+        Long professorResponsavelId
 ) {
     public static OcorrenciaDTO toDTO(Ocorrencia ocorrencia){
         return new OcorrenciaDTO(
@@ -29,14 +24,12 @@ public record OcorrenciaDTO(
                 ocorrencia.getStatus(),
                 ocorrencia.getDataHoraCriacao(),
                 ocorrencia.getDataHoraConclusao(),
-                ocorrencia.getAluno(),
-                ocorrencia.isAtivo(),
-                ocorrencia.getProfessorResponsavel(),
-                ocorrencia.getUnidadeCurriculares()
+                ocorrencia.getAluno() != null ? ocorrencia.getAluno().getId() : null,
+                ocorrencia.getProfessorResponsavel() != null ? ocorrencia.getProfessorResponsavel().getId() : null
         );
     }
 
-    public  Ocorrencia fromDTO(){
+    public Ocorrencia fromDTO(){
         Ocorrencia ocorrencia = new Ocorrencia();
         ocorrencia.setId(id);
         ocorrencia.setTipo(tipo);
@@ -44,10 +37,6 @@ public record OcorrenciaDTO(
         ocorrencia.setStatus(status);
         ocorrencia.setDataHoraCriacao(dataHoraCriacao);
         ocorrencia.setDataHoraConclusao(dataHoraConclusao);
-        ocorrencia.setAluno(aluno);
-        ocorrencia.setAtivo(true);
-        ocorrencia.setProfessorResponsavel(professorResponsavel);
-        ocorrencia.setUnidadeCurriculares(unidadeCurriculares);
         return ocorrencia;
     }
 

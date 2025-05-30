@@ -1,9 +1,10 @@
 package com.senai.controle_de_acesso.application.services.curso;
 
 import com.senai.controle_de_acesso.application.dto.curso.CursoDTO;
-import com.senai.controle_de_acesso.application.dto.usuarios.UsuarioDTO;
 import com.senai.controle_de_acesso.domain.entities.curso.Curso;
+import com.senai.controle_de_acesso.domain.entities.curso.UnidadeCurriculares;
 import com.senai.controle_de_acesso.domain.repositories.curso.CursoRepository;
+import com.senai.controle_de_acesso.domain.repositories.curso.UnidadeCurricularRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -16,36 +17,71 @@ import java.util.stream.Collectors;
 @Service
 public class CursoService {
     @Autowired
-    private CursoRepository cursoRepo;
+    private CursoRepository cursoRepository;
 
-    public void cadastrarCurso(CursoDTO dto) {
-        cursoRepo.save(dto.fromDTO());
+    @Autowired
+    private UnidadeCurricularRepository unidadeCurricularRepository;
+
+    public CursoDTO cadastrarCurso(CursoDTO dto) {
+        final Curso curso = cursoRepository.save(
+                new Curso(
+                        dto.titulo(),
+                        dto.tipoCurso(),
+                        dto.cargaHoraria(),
+                        dto.toleranciaMinutos()
+                )
+        );
+
+        List<UnidadeCurriculares> unidades = dto.unidadeCurricularDTOS()
+                .stream()
+                .map(
+                        ucDto -> ucDto.fromDTO(curso)
+                )
+                .toList();
+
+        unidadeCurricularRepository.saveAll(unidades);
+
+        curso.setUnidadeCurriculares(unidades);
+
+        return CursoDTO.toDTO(curso);
     }
 
     public List<CursoDTO> listarCursos() {
-        return cursoRepo.findAll().stream()
-                .map(CursoDTO::toDTO)
-                .collect(Collectors.toList());
+        return cursoRepository.findAll().stream().map(CursoDTO::toDTO).toList();
     }
 
     public Optional<CursoDTO> buscarPorId(Long id) {
-        return cursoRepo.findById(id).map(CursoDTO::toDTO);
+        return cursoRepository.findById(id).map(CursoDTO::toDTO);
     }
 
-    public boolean atualizarCurso(Long id, CursoDTO dto) {
-        return cursoRepo.findById(id).map(curso -> {
-            Curso cursoAtualizado = dto.fromDTO();
-            curso.setTipoDeCurso(dto.tipoCurso());
-            curso.setTitulo(dto.nome());
+    public CursoDTO atualizarCurso(Long id, CursoDTO dto) {
+        Curso curso = cursoRepository.findById(id).orElseThrow(() -> new RuntimeException("Curso não encontrado"));
 
-            cursoRepo.save(curso);
-            return true;
-        }).orElse(false);
+        curso.setTitulo(dto.titulo());
+        curso.setTipoDeCurso(dto.tipoCurso());
+        curso.setCargaHorario(dto.cargaHoraria());
+        curso.setToleranciaMinutos(dto.toleranciaMinutos());
+
+        final Curso cursoAtualizado = cursoRepository.save(curso);
+
+        unidadeCurricularRepository.deleteAllByCursoId(curso.getId());
+
+        List<UnidadeCurriculares> novasUCs = dto.unidadeCurricularDTOS()
+                .stream()
+                .map(ucDto -> ucDto.fromDTO(cursoAtualizado))
+                .toList();
+
+        unidadeCurricularRepository.saveAll(novasUCs);
+
+        cursoAtualizado.setUnidadeCurriculares(novasUCs);
+
+        return CursoDTO.toDTO(cursoAtualizado);
     }
 
     public boolean deletarCurso(Long id) {
-        if (cursoRepo.existsById(id)) {
-            cursoRepo.deleteById(id);
+        if (cursoRepository.existsById(id)) {
+            unidadeCurricularRepository.deleteAllByCursoId(id);
+            cursoRepository.deleteById(id);
             return true;
         }
         return false;

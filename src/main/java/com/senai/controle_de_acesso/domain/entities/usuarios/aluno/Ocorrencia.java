@@ -12,31 +12,21 @@ import java.time.LocalDateTime;
 @Entity
 @Data
 public class Ocorrencia {
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-
     @Enumerated(EnumType.STRING)
     private TipoDeOcorrencia tipo;
-
     private String descricao;
-
     @Enumerated(EnumType.STRING)
     private StatusDaOcorrencia status;
-
     private LocalDateTime dataHoraCriacao;
     private LocalDateTime dataHoraConclusao;
-
     @ManyToOne
     private Aluno aluno;
-
-    private boolean ativo;
-
     @ManyToOne
     private Professor professorResponsavel;
-
     @ManyToOne
-    private UnidadeCurriculares unidadeCurriculares;
+    private UnidadeCurriculares unidadeCurricular;
 
 }
