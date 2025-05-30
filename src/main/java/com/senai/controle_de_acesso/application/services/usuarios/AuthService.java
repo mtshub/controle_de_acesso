@@ -36,6 +36,7 @@ public class AuthService {
         user.setCpf(cpf);
         user.setSenha(passwordEncoder.encode(password));
         user.setTipo(tipoDeUsuario);
+
         return usuarioRepository.save(user);
     }
 }
