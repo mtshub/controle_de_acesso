@@ -11,4 +11,5 @@ public class ControleDeAcessoApplication {
 		MqttSubscriber.iniciarMqtt();
 		SpringApplication.run(ControleDeAcessoApplication.class, args);
 	}
+
 }
