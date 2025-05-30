@@ -23,4 +23,20 @@ public class AuthService {
                 .filter(user -> passwordEncoder.matches(password, user.getCpf()))
                 .orElseThrow(() -> new RuntimeException("Credenciais inválidas"));
     }
+
+    public Usuario register(String nome, String cpf, String password, TipoDeUsuario tipoDeUsuario ) {
+        Usuario user;
+        switch (tipoDeUsuario) {
+            case ALUNO -> user = new Aluno();
+            case PROFESSOR -> user = new Professor();
+            case AQV -> user = new AQV();
+            default -> throw new IllegalArgumentException("Tipo de Usuário inválido");
+        }
+        user.setNome(nome);
+        user.setCpf(cpf);
+        user.setSenha(passwordEncoder.encode(password));
+        user.setTipo(tipoDeUsuario);
+
+        return usuarioRepository.save(user);
+    }
 }

@@ -33,21 +33,12 @@ public abstract class Usuario {
     protected String email;
     protected String senha;
     protected String foto;
+    protected TipoDeUsuario tipo;
     @Column(name = "status")
     protected boolean status;
 
     @ElementCollection(fetch = FetchType.EAGER)
     protected List<String> permissoes;
-
-    public TipoDeUsuario getTipoDeUsuario() {
-        return switch (this) {
-            case Aluno aluno -> TipoDeUsuario.ALUNO;
-            case AQV aqv -> TipoDeUsuario.AQV;
-            case Coordenador coordenador -> TipoDeUsuario.COORDENADOR;
-            case Professor professor -> TipoDeUsuario.PROFESSOR;
-            default -> throw new IllegalArgumentException("Tipo de suario invalido");
-        };
-    }
 
     public String getTipoStatus() {
         return status ? "Ativo" : "Inativo";
