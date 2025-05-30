@@ -36,6 +36,7 @@ public class TurmaService {
         turma.setCurso(curso);
 
         SubTurma subTurma = new SubTurma();
+
         turma.getSubTurmas().add(subTurma);
 
         subTurma.setNome("Turma "+ turma.getSubTurmas().size());

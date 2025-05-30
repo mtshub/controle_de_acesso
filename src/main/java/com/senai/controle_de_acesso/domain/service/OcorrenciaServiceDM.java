@@ -100,8 +100,7 @@ public class OcorrenciaServiceDM {
     }
 
     public void criarOcorrenciaDeAtraso(String idAcesso) {
-        usuarioRepository.findByIdAcesso(idAcesso)
-                .map(
+        usuarioRepository.findByIdAcesso(idAcesso).map(
                         usuario -> {
                             if (usuario instanceof Aluno aluno) {
                                 System.out.println("É aluno");

@@ -15,7 +15,7 @@ public record JustificativaDTO(
         LocalDate dataInicial,
         Integer qtdDias,
         StatusDaJustificativa status,
-        Aluno aluno
+        Long idAluno
 ) {
     public static JustificativaDTO toDTO(Justificativa j) {
         return new JustificativaDTO(
@@ -26,7 +26,7 @@ public record JustificativaDTO(
                 j.getDataInicial(),
                 j.getQtdDias(),
                 j.getStatus(),
-                j.getAluno()
+                j.getAluno() != null ? j.getAluno().getId() : null
         );
     }
 
@@ -39,7 +39,6 @@ public record JustificativaDTO(
         justificativa.setDataInicial(dataInicial);
         justificativa.setQtdDias(qtdDias);
         justificativa.setStatus(status);
-        justificativa.setAluno(aluno);
         return justificativa;
     }
 }

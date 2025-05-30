@@ -1,5 +1,6 @@
 package com.senai.controle_de_acesso.infrastructure.mqtt;
 
+import com.senai.controle_de_acesso.domain.service.JustificativaServiceDM;
 import com.senai.controle_de_acesso.interface_ui.controllers.usuarios.aluno.OcorrenciaController;
 import jakarta.annotation.PostConstruct;
 import org.eclipse.paho.client.mqttv3.*;
@@ -15,6 +16,9 @@ public class MqttSubscriber {
     @Autowired
     private OcorrenciaController ocController;
 
+    @Autowired
+    private JustificativaServiceDM juController;
+
     @PostConstruct
     public void iniciarMqtt() {
         try {
@@ -23,6 +27,7 @@ public class MqttSubscriber {
             client.subscribe(TOPICO, (topic, msg) -> {
                 String payload = new String(msg.getPayload());
                 ocController.processarMqtt(payload);
+                juController.processarMqtt(payload);
             });
             System.out.println("Inscrito no tópico MQTT: " + TOPICO);
         } catch (MqttException e) {
