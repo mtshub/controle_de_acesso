@@ -1,6 +1,7 @@
 package com.senai.controle_de_acesso.application.dto.usuarios;
 
 import com.senai.controle_de_acesso.domain.entities.usuarios.Professor;
+import com.senai.controle_de_acesso.domain.enums.TipoDeUsuario;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -38,6 +39,7 @@ public record ProfessorDTO(
                 email,
                 "",
                 null,
+                TipoDeUsuario.PROFESSOR,
                 true,
                 new ArrayList<>()
         );
