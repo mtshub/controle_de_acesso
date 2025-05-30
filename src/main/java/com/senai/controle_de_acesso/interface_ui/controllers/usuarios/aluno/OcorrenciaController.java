@@ -69,10 +69,4 @@ public class OcorrenciaController {
         System.out.println(idAcesso);
         ocorrenciaServiceDM.criarOcorrenciaDeAtraso(idAcesso);
     }
-
-
-    public void processarMqtt(String idDeAcesso){
-        System.out.println(idDeAcesso);
-    }
-
 }
