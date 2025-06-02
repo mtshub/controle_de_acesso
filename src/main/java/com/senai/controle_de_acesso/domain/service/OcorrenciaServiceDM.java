@@ -10,6 +10,7 @@ import com.senai.controle_de_acesso.domain.repositories.usuarios.ProfessorReposi
 import com.senai.controle_de_acesso.domain.repositories.usuarios.UsuarioRepository;
 import com.senai.controle_de_acesso.domain.repositories.usuarios.aluno.AlunoRepository;
 import com.senai.controle_de_acesso.domain.repositories.usuarios.aluno.OcorrenciaRepository;
+import jakarta.persistence.Id;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
@@ -111,5 +112,25 @@ public class OcorrenciaServiceDM {
                 ).orElse("");
 
         System.out.println(idAcesso);
+    }
+
+    @Transactional
+    public void criarOcorrenciaDeSaida(OcorrenciaDTO dto) {
+        Aluno aluno = alunoRepository.findById(dto.alunoId())
+                .orElseThrow(() -> new RuntimeException("Aluno não encontrado"));
+
+        Ocorrencia ocorrencia = dto.fromDTO();
+
+        ocorrencia.setStatus(StatusDaOcorrencia.AGUARDANDO);
+        ocorrencia.setDataHoraCriacao(LocalDateTime.now());
+        ocorrencia.setAluno(aluno);
+        ocorrencia.setTipo(TipoDeOcorrencia.SAIDA_ANTECIPADA); // Usando tipo existente
+
+        Ocorrencia saved = ocorrenciaRepository.save(ocorrencia);
+
+        messagingTemplate.convertAndSend(
+                "/topic/aqv",
+                OcorrenciaDTO.toDTO(saved)
+        );
     }
 }

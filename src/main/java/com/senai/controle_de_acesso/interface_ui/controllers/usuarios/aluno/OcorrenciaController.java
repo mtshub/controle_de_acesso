@@ -22,13 +22,19 @@ public class OcorrenciaController {
     OcorrenciaServiceDM ocorrenciaServiceDM;
 
     @PostMapping
-    public ResponseEntity<Void> cadastrarOcorrencia (@RequestBody OcorrenciaDTO dto){
+    public ResponseEntity<Void> cadastrarOcorrencia(@RequestBody OcorrenciaDTO dto) {
         ocorrenciaService.cadastrarOcorrencia(dto);
         return ResponseEntity.ok().build();
     }
 
+    @PostMapping("/saida")
+    public ResponseEntity<Void> criarOcorrenciaDeSaida(@RequestBody OcorrenciaDTO dto) {
+        ocorrenciaServiceDM.criarOcorrenciaDeSaida(dto);
+        return ResponseEntity.ok().build();
+    }
+
     @GetMapping("/{id}")
-    public ResponseEntity<OcorrenciaDTO> buscarPorId (@PathVariable Long id){
+    public ResponseEntity<OcorrenciaDTO> buscarPorId(@PathVariable Long id) {
         return ocorrenciaService.buscarPorId(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
@@ -36,14 +42,14 @@ public class OcorrenciaController {
     }
 
     @GetMapping
-    public ResponseEntity<List<OcorrenciaDTO>> listarTodas (){
+    public ResponseEntity<List<OcorrenciaDTO>> listarTodas() {
         return ResponseEntity.ok(ocorrenciaService.listarTodas());
     }
 
 
     @PutMapping("/{id}")
-    public ResponseEntity<Void> atualizar (@PathVariable Long id, @RequestBody OcorrenciaDTO dto){
-        if (ocorrenciaService.atualizar(id, dto)){
+    public ResponseEntity<Void> atualizar(@PathVariable Long id, @RequestBody OcorrenciaDTO dto) {
+        if (ocorrenciaService.atualizar(id, dto)) {
             return ResponseEntity.ok().build();
         }
         return ResponseEntity.notFound().build();
