@@ -36,6 +36,7 @@ public abstract class Usuario {
     protected TipoDeUsuario tipo;
     @Column(name = "status")
     protected boolean status;
+    protected String username;
 
     @ElementCollection(fetch = FetchType.EAGER)
     protected List<String> permissoes;

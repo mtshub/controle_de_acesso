@@ -1,11 +1,15 @@
 package com.senai.controle_de_acesso.domain.service;
 
 import com.senai.controle_de_acesso.application.dto.usuarios.aluno.OcorrenciaDTO;
+import com.senai.controle_de_acesso.application.services.usuarios.aluno.OcorrenciaService;
+import com.senai.controle_de_acesso.domain.entities.curso.Curso;
 import com.senai.controle_de_acesso.domain.entities.turma.Semestre;
-import com.senai.controle_de_acesso.domain.entities.turma.horario.HorarioSemanal;
+import com.senai.controle_de_acesso.domain.entities.turma.horario.*;
 import com.senai.controle_de_acesso.domain.entities.usuarios.Professor;
+import com.senai.controle_de_acesso.domain.entities.usuarios.Usuario;
 import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Aluno;
 import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Ocorrencia;
+import com.senai.controle_de_acesso.domain.enums.DiasSemanais;
 import com.senai.controle_de_acesso.domain.enums.TipoDeOcorrencia;
 import com.senai.controle_de_acesso.domain.enums.StatusDaOcorrencia;
 import com.senai.controle_de_acesso.domain.repositories.usuarios.ProfessorRepository;
@@ -17,14 +21,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
 
-import java.time.DayOfWeek;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
+import java.time.*;
 import java.util.Optional;
 
 @Service
-public class OcorrenciaServiceDM {
+public class OcorrenciaServiceDomain {
 
     @Autowired
     private SimpMessagingTemplate messagingTemplate;
@@ -80,44 +81,28 @@ public class OcorrenciaServiceDM {
     public void confirmarCiencia(OcorrenciaDTO dto) {
         Ocorrencia ocorrencia = ocorrenciaRepository.findById(dto.id()).orElseThrow(() -> new RuntimeException("Ocorrência não encontrada"));
 
-        ocorrencia.setStatus(StatusDaOcorrencia.APROVADO);
-        Ocorrencia saved = ocorrenciaRepository.save(ocorrencia);
-
-        messagingTemplate.convertAndSend("/topic/aluno/" + ocorrencia.getAluno().getId(), OcorrenciaDTO.toDTO(saved));
+        mudarStatusEEnviarOcorrencia(StatusDaOcorrencia.APROVADO, ocorrencia.getAluno(), ocorrencia);
+        mudarStatusEEnviarOcorrencia(ocorrencia.getStatus(), ocorrencia.getProfessorResponsavel(), ocorrencia);
     }
 
-    public void criarOcorrenciaDeAtraso(String idAcesso, LocalTime horarioEntrada) {
-        Optional<Aluno> alunoOpt = encontrarAlunoPorIdAcesso(idAcesso);
-
-        if(alunoOpt.isPresent()) {
-            Aluno aluno = alunoOpt.get();
-
-            if(verificarAtraso(aluno, horarioEntrada)) {
-
-            }
-
-        }
-
-        System.out.println(idAcesso);
-    }
-
-    private Optional<Aluno> encontrarAlunoPorIdAcesso(String idAcesso) {
+    public Optional<Aluno> encontrarAlunoPorIdAcesso(String idAcesso) {
         return alunoRepository.findByIdAcesso(idAcesso);
     }
 
-    private boolean verificarAtraso(Aluno aluno, LocalTime entradaAluno) {
+    public boolean verificarAtraso(Aluno aluno, LocalDateTime entradaAluno) {
         LocalTime horarioDeEntradaTurma = aluno.getSubTurma().getTurma().getHorarioDeEntrada();
+        LocalTime horaEntradaAluno = entradaAluno.toLocalTime();
         Integer tolerancia = aluno.getSubTurma().getTurma().getCurso().getToleranciaMinutos();
 
-        return entradaAluno.isAfter(horarioDeEntradaTurma.plusMinutes(tolerancia));
+        return horaEntradaAluno.isAfter(horarioDeEntradaTurma.plusMinutes(tolerancia));
     }
 
     private Optional<HorarioSemanal> pegarHorarioSemanal(Aluno aluno) {
         LocalDate segundaDaSemanaAtual = LocalDate.now().with(DayOfWeek.MONDAY);
 
-        for(Semestre semestre : aluno.getSubTurma().getSemestres()) {
-            for(HorarioSemanal horarioSemanal : semestre.getHorariosSemanais()) {
-                if(horarioSemanal.getSemanaReferencia().equals(segundaDaSemanaAtual)) {
+        for (Semestre semestre : aluno.getSubTurma().getSemestres()) {
+            for (HorarioSemanal horarioSemanal : semestre.getHorariosSemanais()) {
+                if (horarioSemanal.getSemanaReferencia().equals(segundaDaSemanaAtual)) {
                     return Optional.of(horarioSemanal);
                 }
             }
@@ -126,4 +111,63 @@ public class OcorrenciaServiceDM {
         return Optional.empty();
     }
 
+    public Aula aulaAtual(Aluno aluno, LocalDateTime entradaAluno) {
+        Optional<HorarioSemanal> horaSemanaOpt = pegarHorarioSemanal(aluno);
+        HorarioPadrao horarioPadrao = aluno.getSubTurma().getSemestres().get(pegarSemestreAtual(aluno)).getHorarioPadrao();
+        LocalTime horarioDeEntradaTurma = aluno.getSubTurma().getTurma().getHorarioDeEntrada();
+
+        int tempoAula = aluno.getSubTurma().getTurma().getCurso().getTipoDeCurso().getMinutosPorAula();
+
+        long minutosAposEntrada = Duration.between(horarioDeEntradaTurma, entradaAluno).toMinutes();
+        int indiceAula = (int) minutosAposEntrada / tempoAula;
+
+        DayOfWeek diaAtual = entradaAluno.getDayOfWeek();
+
+        if (horaSemanaOpt.isPresent()) {
+            HorarioSemanal horarioSemanal = horaSemanaOpt.get();
+
+            return verificarUC(horarioSemanal, diaAtual, indiceAula);
+        }
+
+        return verificarUC(horarioPadrao, diaAtual, indiceAula);
+    }
+
+    private Aula verificarUC(HorarioBase horarioBase, DayOfWeek diaAtual, int idAula) {
+
+        for (AulasDoDia aulasDoDia : horarioBase.getListaDeAulasDoDia()) {
+            if (aulasDoDia.getDiaDaSemana().equals(converterDayOfWeekParaPT(diaAtual))) {
+                return aulasDoDia.getAulas().get(idAula);
+            }
+        }
+
+        return null;
+    }
+
+    public DiasSemanais converterDayOfWeekParaPT(DayOfWeek diaAtual) {
+        return switch (diaAtual) {
+            case MONDAY -> DiasSemanais.SEGUNDA_FEIRA;
+            case TUESDAY -> DiasSemanais.TERCA_FEIRA;
+            case WEDNESDAY -> DiasSemanais.QUARTA_FEIRA;
+            case THURSDAY -> DiasSemanais.QUINTA_FEIRA;
+            case FRIDAY -> DiasSemanais.SEXTA_FEIRA;
+            default -> throw new IllegalArgumentException("Dia não suportado: " + diaAtual);
+        };
+    }
+
+    public int pegarSemestreAtual(Aluno aluno) {
+        LocalDate semestreInicial = aluno.getSubTurma().getTurma().getDataInicial();
+        long mesesPassados = java.time.temporal.ChronoUnit.MONTHS.between(semestreInicial, LocalDate.now());
+
+        return (int) (mesesPassados / 6) + 1;
+    }
+
+    public void mudarStatusEEnviarOcorrencia(StatusDaOcorrencia status, Usuario usuarioDestino, Ocorrencia ocorrencia) {
+        ocorrencia.setStatus(status);
+        ocorrenciaRepository.save(ocorrencia);
+        messagingTemplate.convertAndSendToUser(
+                usuarioDestino.getUsername(),
+                "/queue/ocorrencia",
+                OcorrenciaDTO.toDTO(ocorrencia)
+        );
+    }
 }

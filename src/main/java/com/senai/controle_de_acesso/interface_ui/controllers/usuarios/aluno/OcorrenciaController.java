@@ -2,13 +2,14 @@ package com.senai.controle_de_acesso.interface_ui.controllers.usuarios.aluno;
 
 import com.senai.controle_de_acesso.application.dto.usuarios.aluno.OcorrenciaDTO;
 import com.senai.controle_de_acesso.application.services.usuarios.aluno.OcorrenciaService;
-import com.senai.controle_de_acesso.domain.service.OcorrenciaServiceDM;
+import com.senai.controle_de_acesso.domain.service.OcorrenciaServiceDomain;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.List;
 
@@ -20,7 +21,7 @@ public class OcorrenciaController {
     OcorrenciaService ocorrenciaService;
 
     @Autowired
-    OcorrenciaServiceDM ocorrenciaServiceDM;
+    OcorrenciaServiceDomain ocorrenciaServiceDM;
 
     @PostMapping
     public ResponseEntity<Void> cadastrarOcorrencia (@RequestBody OcorrenciaDTO dto){
@@ -69,6 +70,6 @@ public class OcorrenciaController {
     public void processarMqtt(String idAcesso) {
         System.out.println(idAcesso);
 
-        ocorrenciaServiceDM.criarOcorrenciaDeAtraso(idAcesso, LocalTime.now());
+        ocorrenciaService.criarOcorrenciaDeAtraso(idAcesso);
     }
 }

@@ -1,10 +1,22 @@
 package com.senai.controle_de_acesso.application.services.usuarios.aluno;
 
 import com.senai.controle_de_acesso.application.dto.usuarios.aluno.OcorrenciaDTO;
+import com.senai.controle_de_acesso.domain.entities.turma.horario.Aula;
+import com.senai.controle_de_acesso.domain.entities.usuarios.AQV;
+import com.senai.controle_de_acesso.domain.entities.usuarios.Professor;
+import com.senai.controle_de_acesso.domain.entities.usuarios.Usuario;
+import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Aluno;
+import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Ocorrencia;
+import com.senai.controle_de_acesso.domain.enums.StatusDaOcorrencia;
+import com.senai.controle_de_acesso.domain.enums.TipoDeOcorrencia;
+import com.senai.controle_de_acesso.domain.repositories.usuarios.AqvRepository;
 import com.senai.controle_de_acesso.domain.repositories.usuarios.aluno.OcorrenciaRepository;
+import com.senai.controle_de_acesso.domain.service.OcorrenciaServiceDomain;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -14,6 +26,15 @@ public class OcorrenciaService {
 
     @Autowired
     private OcorrenciaRepository ocorrenciaRepository;
+
+    @Autowired
+    private OcorrenciaServiceDomain ocorrenciaServiceDomain;
+
+    @Autowired
+    private AqvRepository aqvRepository;
+
+    @Autowired
+    private SimpMessagingTemplate messagingTemplate;
 
     public void cadastrarOcorrencia(OcorrenciaDTO dto) {
         ocorrenciaRepository.save(dto.fromDTO());
@@ -40,6 +61,35 @@ public class OcorrenciaService {
             return true;
         }).orElse(false);
     }
+
+    public void criarOcorrenciaDeAtraso(String idAcesso) {
+        LocalDateTime horarioEntrada = LocalDateTime.now();
+        Optional<Aluno> alunoOpt = ocorrenciaServiceDomain.encontrarAlunoPorIdAcesso(idAcesso);
+
+        if(alunoOpt.isPresent()) {
+            Aluno aluno = alunoOpt.get();
+
+            if(ocorrenciaServiceDomain.verificarAtraso(aluno, horarioEntrada)) {
+                AQV aqv = aqvRepository.findFirstByOrderIdAsc().orElseThrow(() -> new RuntimeException("AQV não encontrada"));
+
+                Ocorrencia ocorrencia = new Ocorrencia();
+                ocorrencia.setAluno(aluno);
+
+                Aula aulaAtual = ocorrenciaServiceDomain.aulaAtual(aluno, horarioEntrada);
+
+                ocorrencia.setProfessorResponsavel(aulaAtual.getProfessor());
+                ocorrencia.setTipo(TipoDeOcorrencia.ATRASO);
+                ocorrencia.setDataHoraCriacao(horarioEntrada);
+                ocorrencia.setUnidadeCurricular(aulaAtual.getUnidadeCurricular());
+
+                ocorrenciaServiceDomain.mudarStatusEEnviarOcorrencia(StatusDaOcorrencia.AGUARDANDO, aqv, ocorrencia);
+            }
+
+        }
+
+        System.out.println(idAcesso);
+    }
+
 }
 
 
