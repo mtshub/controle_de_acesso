@@ -3,8 +3,6 @@ package com.senai.controle_de_acesso.application.services.usuarios.aluno;
 import com.senai.controle_de_acesso.application.dto.usuarios.aluno.OcorrenciaDTO;
 import com.senai.controle_de_acesso.domain.entities.turma.horario.Aula;
 import com.senai.controle_de_acesso.domain.entities.usuarios.AQV;
-import com.senai.controle_de_acesso.domain.entities.usuarios.Professor;
-import com.senai.controle_de_acesso.domain.entities.usuarios.Usuario;
 import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Aluno;
 import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Ocorrencia;
 import com.senai.controle_de_acesso.domain.enums.StatusDaOcorrencia;
@@ -70,7 +68,7 @@ public class OcorrenciaService {
             Aluno aluno = alunoOpt.get();
 
             if(ocorrenciaServiceDomain.verificarAtraso(aluno, horarioEntrada)) {
-                AQV aqv = aqvRepository.findFirstByOrderIdAsc().orElseThrow(() -> new RuntimeException("AQV não encontrada"));
+                AQV aqv = aqvRepository.findFirstByOrderByIdAsc().orElseThrow(() -> new RuntimeException("AQV não encontrada"));
 
                 Ocorrencia ocorrencia = new Ocorrencia();
                 ocorrencia.setAluno(aluno);

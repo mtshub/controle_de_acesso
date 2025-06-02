@@ -12,6 +12,7 @@ public record ProfessorDTO(
         String idAcesso,
         String nome,
         String cpf,
+        String username,
         LocalDate dataNascimento,
         String telefone,
         String email
@@ -22,6 +23,7 @@ public record ProfessorDTO(
                 prof.getIdAcesso(),
                 prof.getNome(),
                 prof.getCpf(),
+                prof.getUsername(),
                 prof.getDataNascimento(),
                 prof.getTelefone(),
                 prof.getEmail()
@@ -38,6 +40,7 @@ public record ProfessorDTO(
                 telefone,
                 email,
                 "",
+                username,
                 null,
                 TipoDeUsuario.PROFESSOR,
                 true,

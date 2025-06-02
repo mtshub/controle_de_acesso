@@ -9,5 +9,5 @@ import java.util.Optional;
 
 public interface AqvRepository extends JpaRepository<AQV, Long> {
     List<AQV> findAllByStatusTrue();
-    Optional<AQV> findFirstByOrderIdAsc();
+    Optional<AQV> findFirstByOrderByIdAsc();
 }
