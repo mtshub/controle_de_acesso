@@ -86,25 +86,33 @@ public class OcorrenciaServiceDM {
         messagingTemplate.convertAndSend("/topic/aluno/" + ocorrencia.getAluno().getId(), OcorrenciaDTO.toDTO(saved));
     }
 
-    public void criarOcorrenciaDeAtraso(String idAcesso) {
-        usuarioRepository.findByIdAcesso(idAcesso).map(usuario -> {
-            if (usuario instanceof Aluno aluno) {
+    public void criarOcorrenciaDeAtraso(String idAcesso, LocalTime horarioEntrada) {
+        Optional<Aluno> alunoOpt = encontrarAlunoPorIdAcesso(idAcesso);
+
+        if(alunoOpt.isPresent()) {
+            Aluno aluno = alunoOpt.get();
+
+            if(verificarAtraso(aluno, horarioEntrada)) {
 
             }
-            return null;
-        }).orElse("");
+
+        }
 
         System.out.println(idAcesso);
     }
 
-    public boolean verificarAtraso(Aluno aluno, LocalTime entradaAluno) {
+    private Optional<Aluno> encontrarAlunoPorIdAcesso(String idAcesso) {
+        return alunoRepository.findByIdAcesso(idAcesso);
+    }
+
+    private boolean verificarAtraso(Aluno aluno, LocalTime entradaAluno) {
         LocalTime horarioDeEntradaTurma = aluno.getSubTurma().getTurma().getHorarioDeEntrada();
         Integer tolerancia = aluno.getSubTurma().getTurma().getCurso().getToleranciaMinutos();
 
         return entradaAluno.isAfter(horarioDeEntradaTurma.plusMinutes(tolerancia));
     }
 
-    public Optional<HorarioSemanal> pegarHorarioSemanal(Aluno aluno) {
+    private Optional<HorarioSemanal> pegarHorarioSemanal(Aluno aluno) {
         LocalDate segundaDaSemanaAtual = LocalDate.now().with(DayOfWeek.MONDAY);
 
         for(Semestre semestre : aluno.getSubTurma().getSemestres()) {

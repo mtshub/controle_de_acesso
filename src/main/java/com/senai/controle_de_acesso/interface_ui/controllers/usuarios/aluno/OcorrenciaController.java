@@ -9,6 +9,7 @@ import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalTime;
 import java.util.List;
 
 @RestController
@@ -67,6 +68,7 @@ public class OcorrenciaController {
 
     public void processarMqtt(String idAcesso) {
         System.out.println(idAcesso);
-        ocorrenciaServiceDM.criarOcorrenciaDeAtraso(idAcesso);
+
+        ocorrenciaServiceDM.criarOcorrenciaDeAtraso(idAcesso, LocalTime.now());
     }
 }
