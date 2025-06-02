@@ -115,8 +115,8 @@ public class OcorrenciaServiceDM {
     }
 
     @Transactional
-    public void criarOcorrenciaDeSaida(OcorrenciaDTO dto) {
-        Aluno aluno = alunoRepository.findById(dto.alunoId())
+    public void criarOcorrenciaDeSaida(OcorrenciaDTO dto,Long idAluno) {
+        Aluno aluno = alunoRepository.findById(idAluno)
                 .orElseThrow(() -> new RuntimeException("Aluno não encontrado"));
 
         Ocorrencia ocorrencia = dto.fromDTO();

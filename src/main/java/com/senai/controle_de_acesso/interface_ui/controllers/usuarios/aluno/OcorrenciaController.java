@@ -27,9 +27,9 @@ public class OcorrenciaController {
         return ResponseEntity.ok().build();
     }
 
-    @PostMapping("/saida")
-    public ResponseEntity<Void> criarOcorrenciaDeSaida(@RequestBody OcorrenciaDTO dto) {
-        ocorrenciaServiceDM.criarOcorrenciaDeSaida(dto);
+    @PostMapping("/saida/{idAluno}")
+    public ResponseEntity<Void> criarOcorrenciaDeSaida(@RequestBody OcorrenciaDTO dto, @PathVariable Long idAluno) {
+        ocorrenciaServiceDM.criarOcorrenciaDeSaida(dto,idAluno);
         return ResponseEntity.ok().build();
     }
 
