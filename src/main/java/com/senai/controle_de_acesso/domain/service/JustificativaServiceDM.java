@@ -1,5 +1,6 @@
 package com.senai.controle_de_acesso.domain.service;
 import com.senai.controle_de_acesso.application.dto.usuarios.aluno.JustificativaDTO;
+import com.senai.controle_de_acesso.domain.entities.usuarios.Usuario;
 import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Aluno;
 import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Justificativa;
 import com.senai.controle_de_acesso.domain.enums.StatusDaJustificativa;
@@ -9,6 +10,7 @@ import com.senai.controle_de_acesso.domain.repositories.usuarios.UsuarioReposito
 import com.senai.controle_de_acesso.domain.repositories.usuarios.aluno.AlunoRepository;
 import com.senai.controle_de_acesso.domain.repositories.usuarios.aluno.JustificativaRepository;
 import com.senai.controle_de_acesso.domain.repositories.usuarios.aluno.OcorrenciaRepository;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
@@ -38,21 +40,28 @@ public class JustificativaServiceDM {
     private JustificativaRepository justificativaRepository;
 
 
+
     /* atualizar da AQV usar @Transactional */
 
 
-    public void criarJustificativaDeAtraso(String idAcesso, JustificativaDTO dto) {
-        usuarioRepository.findByIdAcesso(idAcesso).ifPresent(usuario -> {
-            if (usuario instanceof Aluno aluno) {
-                Justificativa justificativa = dto.fromDTO();
-                justificativa.setAluno(aluno);
-                justificativaRepository.save(justificativa);
+    @Transactional
+    public Justificativa criarJustificativaDeAtraso(JustificativaDTO dto,) {
+        //primeira coisa procurar no repository dto.ocorerncia
+        if (dto.idAluno() == null) {
+            throw new IllegalArgumentException("ID do aluno não pode ser nulo");
+        }
 
-                System.out.println("Justificativa de atraso criada para o aluno: " + aluno.getNome());
-            } else {
-                System.out.println("Usuário não é um aluno.");
-            }
-        });
+        Aluno aluno = alunoRepository.findById(dto.idAluno()) //fazer como está aqui
+                .orElseThrow(() -> new EntityNotFoundException("Aluno não encontrado com ID: " + dto.idAluno()));
+
+        Justificativa justificativa = dto.fromDTO(aluno);
+
+        justificativa.setTipo(TipoDeJustificativa.JUSTIFICATIVA_DE_ATRASO);
+        justificativa.setStatus(StatusDaJustificativa.AGUARDANDO_ANALISE);
+        justificativa.setAluno(aluno);
+
+        return justificativaRepository.save(justificativa);
     }
+
 
 }

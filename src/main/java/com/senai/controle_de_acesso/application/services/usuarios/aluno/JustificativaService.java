@@ -2,6 +2,8 @@ package com.senai.controle_de_acesso.application.services.usuarios.aluno;
 
 import com.senai.controle_de_acesso.application.dto.usuarios.aluno.JustificativaDTO;
 import com.senai.controle_de_acesso.application.dto.usuarios.aluno.OcorrenciaDTO;
+import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Aluno;
+import com.senai.controle_de_acesso.domain.repositories.usuarios.aluno.AlunoRepository;
 import com.senai.controle_de_acesso.domain.repositories.usuarios.aluno.JustificativaRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -15,9 +17,18 @@ public class JustificativaService {
     @Autowired
     JustificativaRepository justificativaRepository;
 
+    @Autowired
+    AlunoRepository alunoRepository;
+
     public void cadastrarJustificativa(JustificativaDTO dto) {
-        justificativaRepository.save(dto.fromDTO());
+        Aluno aluno = null;
+        if (dto.idAluno() != null) {
+            aluno = alunoRepository.findById(dto.idAluno()).orElse(null);
+        }
+        justificativaRepository.save(dto.fromDTO(aluno));
     }
+
+
 
 
     public Optional<JustificativaDTO> buscarPorId(Long id) {

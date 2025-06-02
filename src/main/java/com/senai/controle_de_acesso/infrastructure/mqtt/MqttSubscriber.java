@@ -27,7 +27,7 @@ public class MqttSubscriber {
             client.subscribe(TOPICO, (topic, msg) -> {
                 String payload = new String(msg.getPayload());
                 ocController.processarMqtt(payload);
-                juController.processarMqtt(payload);
+                /*juController.processarMqtt(payload);*/
             });
             System.out.println("Inscrito no tópico MQTT: " + TOPICO);
         } catch (MqttException e) {
