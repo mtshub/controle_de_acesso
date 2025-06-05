@@ -3,6 +3,7 @@ import com.senai.controle_de_acesso.application.dto.usuarios.aluno.Justificativa
 import com.senai.controle_de_acesso.domain.entities.usuarios.Usuario;
 import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Aluno;
 import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Justificativa;
+import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Ocorrencia;
 import com.senai.controle_de_acesso.domain.enums.StatusDaJustificativa;
 import com.senai.controle_de_acesso.domain.enums.TipoDeJustificativa;
 import com.senai.controle_de_acesso.domain.repositories.usuarios.ProfessorRepository;
@@ -45,8 +46,12 @@ public class JustificativaServiceDM {
 
 
     @Transactional
-    public Justificativa criarJustificativaDeAtraso(JustificativaDTO dto,) {
+    public Justificativa criarJustificativaDeAtraso(JustificativaDTO dto,Ocorrencia ocorrencia) {
         //primeira coisa procurar no repository dto.ocorerncia
+
+        Ocorrencia ocorrencia = ocorrenciaRepository.findById(dto.idOcorrencia())
+                .orElseThrow(() -> new EntityNotFoundException("Aluno não encontrado com ID: " + dto.idOcorrencia()));
+
         if (dto.idAluno() == null) {
             throw new IllegalArgumentException("ID do aluno não pode ser nulo");
         }
