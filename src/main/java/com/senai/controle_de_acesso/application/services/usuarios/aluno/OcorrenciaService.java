@@ -40,6 +40,15 @@ public class OcorrenciaService {
             return true;
         }).orElse(false);
     }
+
+
+    public List<OcorrenciaDTO> listarPorAlunoId(Long alunoId) {
+        return ocorrenciaRepository.findByAlunoId(alunoId)
+                .stream()
+                .map(OcorrenciaDTO::toDTO)
+                .collect(Collectors.toList());
+    }
+
 }
 
 

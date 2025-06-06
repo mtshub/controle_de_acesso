@@ -1,6 +1,6 @@
 package com.senai.controle_de_acesso.domain.service;
 import com.senai.controle_de_acesso.application.dto.usuarios.aluno.JustificativaDTO;
-import com.senai.controle_de_acesso.domain.entities.usuarios.Usuario;
+
 import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Aluno;
 import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Justificativa;
 import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Ocorrencia;
@@ -46,18 +46,14 @@ public class JustificativaServiceDM {
 
 
     @Transactional
-    public Justificativa criarJustificativaDeAtraso(JustificativaDTO dto,Ocorrencia ocorrencia) {
-        //primeira coisa procurar no repository dto.ocorerncia
-
+    public Justificativa criarJustificativaDeAtraso(JustificativaDTO dto) {
         Ocorrencia ocorrencia = ocorrenciaRepository.findById(dto.idOcorrencia())
-                .orElseThrow(() -> new EntityNotFoundException("Aluno não encontrado com ID: " + dto.idOcorrencia()));
+                .orElseThrow(() -> new EntityNotFoundException("Ocorrência não encontrada com ID: " + dto.idOcorrencia()));
 
-        if (dto.idAluno() == null) {
-            throw new IllegalArgumentException("ID do aluno não pode ser nulo");
+        Aluno aluno = ocorrencia.getAluno();
+        if (aluno == null) {
+            throw new IllegalStateException("A ocorrência não está vinculada a nenhum aluno.");
         }
-
-        Aluno aluno = alunoRepository.findById(dto.idAluno()) //fazer como está aqui
-                .orElseThrow(() -> new EntityNotFoundException("Aluno não encontrado com ID: " + dto.idAluno()));
 
         Justificativa justificativa = dto.fromDTO(aluno);
 
@@ -67,6 +63,7 @@ public class JustificativaServiceDM {
 
         return justificativaRepository.save(justificativa);
     }
+
 
 
 }

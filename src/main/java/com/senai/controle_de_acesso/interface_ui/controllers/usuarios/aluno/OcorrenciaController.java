@@ -50,6 +50,12 @@ public class OcorrenciaController {
 
     }
 
+    @GetMapping("/aluno/{alunoId}")
+    public ResponseEntity<List<OcorrenciaDTO>> listarPorAlunoId(@PathVariable Long alunoId) {
+        return ResponseEntity.ok(ocorrenciaService.listarPorAlunoId(alunoId));
+    }
+
+
     @MessageMapping("/ocorrencia/saida")
     public void solicitarSaida(@Payload OcorrenciaDTO dto) {
         ocorrenciaServiceDM.solicitarSaidaAntecipada(dto);
