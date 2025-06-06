@@ -1,8 +1,12 @@
 package com.senai.controle_de_acesso.application.dto.usuarios.aluno;
 
+import com.senai.controle_de_acesso.domain.entities.usuarios.Professor;
+import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Aluno;
 import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Ocorrencia;
 import com.senai.controle_de_acesso.domain.enums.StatusDaOcorrencia;
 import com.senai.controle_de_acesso.domain.enums.TipoDeOcorrencia;
+import com.senai.controle_de_acesso.domain.repositories.usuarios.aluno.AlunoRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import java.time.LocalDateTime;
 
@@ -37,9 +41,19 @@ public record OcorrenciaDTO(
         ocorrencia.setStatus(status);
         ocorrencia.setDataHoraCriacao(dataHoraCriacao);
         ocorrencia.setDataHoraConclusao(dataHoraConclusao);
+
+        if (alunoId != null) {
+            Aluno aluno = new Aluno();
+            aluno.setId(alunoId);
+            ocorrencia.setAluno(aluno);
+        }
+
+        if (professorResponsavelId != null) {
+            Professor professor = new Professor();
+            professor.setId(professorResponsavelId);
+            ocorrencia.setProfessorResponsavel(professor);
+        }
+
         return ocorrencia;
     }
-
-
-
 }

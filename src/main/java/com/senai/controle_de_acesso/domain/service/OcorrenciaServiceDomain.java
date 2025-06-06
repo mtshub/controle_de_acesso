@@ -24,6 +24,8 @@ import org.springframework.stereotype.Service;
 import java.time.*;
 import java.util.Optional;
 
+import static java.time.temporal.ChronoUnit.MONTHS;
+
 @Service
 public class OcorrenciaServiceDomain {
 
@@ -156,7 +158,7 @@ public class OcorrenciaServiceDomain {
 
     public int pegarSemestreAtual(Aluno aluno) {
         LocalDate semestreInicial = aluno.getSubTurma().getTurma().getDataInicial();
-        long mesesPassados = java.time.temporal.ChronoUnit.MONTHS.between(semestreInicial, LocalDate.now());
+        long mesesPassados = MONTHS.between(semestreInicial, LocalDate.now());
 
         return (int) (mesesPassados / 6) + 1;
     }

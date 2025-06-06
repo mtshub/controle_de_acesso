@@ -79,6 +79,8 @@ public class OcorrenciaService {
                 ocorrencia.setTipo(TipoDeOcorrencia.ATRASO);
                 ocorrencia.setDataHoraCriacao(horarioEntrada);
                 ocorrencia.setUnidadeCurricular(aulaAtual.getUnidadeCurricular());
+                ocorrencia.setStatus(StatusDaOcorrencia.AGUARDANDO);
+                ocorrenciaRepository.save(ocorrencia);
 
                 ocorrenciaServiceDomain.mudarStatusEEnviarOcorrencia(StatusDaOcorrencia.AGUARDANDO, aqv, ocorrencia);
             }

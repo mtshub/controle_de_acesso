@@ -31,7 +31,7 @@ public class TurmaService {
 
         Turma turma = dto.fromDTO();
 
-        Curso curso = cursoRepository.findById(dto.id())
+        Curso curso = cursoRepository.findById(dto.cursoId())
                 .orElseThrow(() -> new RuntimeException("Curso não encontrado"));
         turma.setCurso(curso);
 
