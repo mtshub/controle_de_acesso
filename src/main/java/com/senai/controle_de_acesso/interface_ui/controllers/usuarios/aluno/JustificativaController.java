@@ -3,6 +3,7 @@ package com.senai.controle_de_acesso.interface_ui.controllers.usuarios.aluno;
 import com.senai.controle_de_acesso.application.dto.usuarios.aluno.JustificativaDTO;
 import com.senai.controle_de_acesso.application.services.usuarios.aluno.JustificativaService;
 import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Justificativa;
+import com.senai.controle_de_acesso.domain.enums.StatusDaJustificativa;
 import com.senai.controle_de_acesso.domain.service.JustificativaServiceDM;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -48,6 +49,14 @@ public class JustificativaController {
         return ResponseEntity.ok(justificativaService.listarTodas());
     }
 
+
+    @GetMapping("/pendentes")
+    public ResponseEntity<List<JustificativaDTO>> listarTodosAguardando() {
+        return ResponseEntity.ok(justificativaServiceDM.listarTodosAguardando());
+    }
+
+
+
     @PutMapping("/{id}")
     public ResponseEntity<?> atualizar(@PathVariable Long id, @RequestBody JustificativaDTO dto) {
         try {
@@ -61,15 +70,16 @@ public class JustificativaController {
     }
 
     @PostMapping("/atraso")
-    public ResponseEntity<?> criarJustificativaDeAtraso(@RequestBody JustificativaDTO dto) {
+    public ResponseEntity<?> criarJustificativaDoAluno(@RequestBody JustificativaDTO dto) {
         try {
-            Justificativa justificativa = justificativaServiceDM.criarJustificativaDeAtraso(dto);
+            Justificativa justificativa = justificativaServiceDM.criarJustificativaDoAluno(dto);
             return ResponseEntity.status(HttpStatus.CREATED)
                     .body(JustificativaDTO.toDTO(justificativa));
         } catch (EntityNotFoundException e) {
             return ResponseEntity.notFound().build();
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException | IllegalStateException e) {
             return ResponseEntity.badRequest().body(e.getMessage());
         }
     }
+
 }
