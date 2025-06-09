@@ -33,6 +33,7 @@ public class HorarioPadraoService {
         HorarioPadrao horario = semestre.getHorarioPadrao();
 
         horarioService.preencherHorario(horario, dto.listaDeAulasDoDia());
+
         repository.save(horario);
     }
 

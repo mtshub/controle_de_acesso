@@ -10,6 +10,7 @@ import com.senai.controle_de_acesso.domain.enums.TipoDeOcorrencia;
 import com.senai.controle_de_acesso.domain.repositories.usuarios.AqvRepository;
 import com.senai.controle_de_acesso.domain.repositories.usuarios.aluno.OcorrenciaRepository;
 import com.senai.controle_de_acesso.domain.service.OcorrenciaServiceDomain;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
@@ -60,26 +61,40 @@ public class OcorrenciaService {
         }).orElse(false);
     }
 
+    @Transactional
     public void criarOcorrenciaDeAtraso(String idAcesso) {
         LocalDateTime horarioEntrada = LocalDateTime.now();
+        System.out.println("aluno passou: " + horarioEntrada + " / " + idAcesso);
         Optional<Aluno> alunoOpt = ocorrenciaServiceDomain.encontrarAlunoPorIdAcesso(idAcesso);
 
         if(alunoOpt.isPresent()) {
             Aluno aluno = alunoOpt.get();
+            System.out.println("aluno encontrado: " + aluno.getNome());
 
             if(ocorrenciaServiceDomain.verificarAtraso(aluno, horarioEntrada)) {
+                System.out.println("atrasado");
                 AQV aqv = aqvRepository.findFirstByOrderByIdAsc().orElseThrow(() -> new RuntimeException("AQV não encontrada"));
+                System.out.println("aqv: " + aqv.getNome());
 
                 Ocorrencia ocorrencia = new Ocorrencia();
                 ocorrencia.setAluno(aluno);
+                System.out.println("ocorrencia criada: " + ocorrencia.getAluno().getNome());
 
                 Aula aulaAtual = ocorrenciaServiceDomain.aulaAtual(aluno, horarioEntrada);
+                System.out.println("aula: " + aulaAtual.getProfessor().getNome());
 
                 ocorrencia.setProfessorResponsavel(aulaAtual.getProfessor());
+
+                System.out.println(ocorrencia.getProfessorResponsavel().getNome());
+
                 ocorrencia.setTipo(TipoDeOcorrencia.ATRASO);
+
+                System.out.println("horario de entrada do aluno: " + horarioEntrada);
                 ocorrencia.setDataHoraCriacao(horarioEntrada);
+
                 ocorrencia.setUnidadeCurricular(aulaAtual.getUnidadeCurricular());
-                ocorrencia.setStatus(StatusDaOcorrencia.AGUARDANDO);
+
+                System.out.println("tudo certo");
                 ocorrenciaRepository.save(ocorrencia);
 
                 ocorrenciaServiceDomain.mudarStatusEEnviarOcorrencia(StatusDaOcorrencia.AGUARDANDO, aqv, ocorrencia);

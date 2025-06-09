@@ -1,8 +1,7 @@
 package com.senai.controle_de_acesso.domain.service;
 
 import com.senai.controle_de_acesso.application.dto.usuarios.aluno.OcorrenciaDTO;
-import com.senai.controle_de_acesso.application.services.usuarios.aluno.OcorrenciaService;
-import com.senai.controle_de_acesso.domain.entities.curso.Curso;
+import com.senai.controle_de_acesso.application.services.turma.SemestreService;
 import com.senai.controle_de_acesso.domain.entities.turma.Semestre;
 import com.senai.controle_de_acesso.domain.entities.turma.horario.*;
 import com.senai.controle_de_acesso.domain.entities.usuarios.Professor;
@@ -12,6 +11,8 @@ import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Ocorrencia;
 import com.senai.controle_de_acesso.domain.enums.DiasSemanais;
 import com.senai.controle_de_acesso.domain.enums.TipoDeOcorrencia;
 import com.senai.controle_de_acesso.domain.enums.StatusDaOcorrencia;
+import com.senai.controle_de_acesso.domain.repositories.turma.SemestreRepository;
+import com.senai.controle_de_acesso.domain.repositories.turma.horario.HorarioPadraoRepository;
 import com.senai.controle_de_acesso.domain.repositories.usuarios.ProfessorRepository;
 import com.senai.controle_de_acesso.domain.repositories.usuarios.UsuarioRepository;
 import com.senai.controle_de_acesso.domain.repositories.usuarios.aluno.AlunoRepository;
@@ -22,6 +23,7 @@ import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
 
 import java.time.*;
+import java.util.List;
 import java.util.Optional;
 
 import static java.time.temporal.ChronoUnit.MONTHS;
@@ -43,6 +45,12 @@ public class OcorrenciaServiceDomain {
 
     @Autowired
     private UsuarioRepository usuarioRepository;
+
+    @Autowired
+    private SemestreRepository semestreRepository;
+
+    @Autowired
+    private HorarioPadraoRepository horarioPadraoRepository;
 
     @Transactional
     public void solicitarSaidaAntecipada(OcorrenciaDTO dto) {
@@ -88,6 +96,7 @@ public class OcorrenciaServiceDomain {
     }
 
     public Optional<Aluno> encontrarAlunoPorIdAcesso(String idAcesso) {
+
         return alunoRepository.findByIdAcesso(idAcesso);
     }
 
@@ -102,9 +111,14 @@ public class OcorrenciaServiceDomain {
     private Optional<HorarioSemanal> pegarHorarioSemanal(Aluno aluno) {
         LocalDate segundaDaSemanaAtual = LocalDate.now().with(DayOfWeek.MONDAY);
 
-        for (Semestre semestre : aluno.getSubTurma().getSemestres()) {
-            for (HorarioSemanal horarioSemanal : semestre.getHorariosSemanais()) {
-                if (horarioSemanal.getSemanaReferencia().equals(segundaDaSemanaAtual)) {
+        Optional<Semestre> semestreOpt = semestreRepository.findBySubTurma(aluno.getSubTurma());
+
+        if(semestreOpt.isPresent()) {
+            System.out.println("achou o semestre");
+            Semestre semestre = semestreOpt.get();
+
+            for(HorarioSemanal horarioSemanal : semestre.getHorariosSemanais()) {
+                if(horarioSemanal.getSemanaReferencia().equals(segundaDaSemanaAtual)) {
                     return Optional.of(horarioSemanal);
                 }
             }
@@ -113,33 +127,55 @@ public class OcorrenciaServiceDomain {
         return Optional.empty();
     }
 
+    @Transactional
     public Aula aulaAtual(Aluno aluno, LocalDateTime entradaAluno) {
-        Optional<HorarioSemanal> horaSemanaOpt = pegarHorarioSemanal(aluno);
-        HorarioPadrao horarioPadrao = aluno.getSubTurma().getSemestres().get(pegarSemestreAtual(aluno)).getHorarioPadrao();
-        LocalTime horarioDeEntradaTurma = aluno.getSubTurma().getTurma().getHorarioDeEntrada();
+        System.out.println("teste");
 
-        int tempoAula = aluno.getSubTurma().getTurma().getCurso().getTipoDeCurso().getMinutosPorAula();
+//        Optional<HorarioSemanal> horaSemanaOpt = pegarHorarioSemanal(aluno);
+//        System.out.println("pegou horario semanal");
 
-        long minutosAposEntrada = Duration.between(horarioDeEntradaTurma, entradaAluno).toMinutes();
-        int indiceAula = (int) minutosAposEntrada / tempoAula;
+        Optional<Semestre> semestreOpt = semestreRepository.findBySubTurma(aluno.getSubTurma());
 
-        DayOfWeek diaAtual = entradaAluno.getDayOfWeek();
+        if(semestreOpt.isPresent()) {
+            Semestre semestre = semestreOpt.get();
+            HorarioPadrao horarioPadrao = semestre.getHorarioPadrao();
 
-        if (horaSemanaOpt.isPresent()) {
-            HorarioSemanal horarioSemanal = horaSemanaOpt.get();
+            LocalTime horarioDeEntradaTurma = aluno.getSubTurma().getTurma().getHorarioDeEntrada();
+            System.out.println("horario de entrada: " + horarioDeEntradaTurma);
 
-            return verificarUC(horarioSemanal, diaAtual, indiceAula);
+            int tempoAula = aluno.getSubTurma().getTurma().getCurso().getTipoDeCurso().getMinutosPorAula();
+            System.out.println("tempo de aula: " + tempoAula);
+
+            long minutosAposEntrada = Duration.between(horarioDeEntradaTurma, entradaAluno).toMinutes();
+            System.out.println("entrou após: " + minutosAposEntrada);
+
+            int indiceAula = (int) minutosAposEntrada / tempoAula;
+            DayOfWeek diaAtual = entradaAluno.getDayOfWeek();
+
+//        if (horaSemanaOpt.isPresent()) {
+//            HorarioSemanal horarioSemanal = horaSemanaOpt.get();
+//
+//            return verificarUC(horarioSemanal, diaAtual, indiceAula);
+//        }
+
+            System.out.println(diaAtual + " / " + indiceAula);
+            return verificarUC(horarioPadrao, diaAtual, indiceAula);
         }
-
-        return verificarUC(horarioPadrao, diaAtual, indiceAula);
+        return null;
     }
 
     private Aula verificarUC(HorarioBase horarioBase, DayOfWeek diaAtual, int idAula) {
+        System.out.println(horarioBase.toString());
 
         for (AulasDoDia aulasDoDia : horarioBase.getListaDeAulasDoDia()) {
+            System.out.println("entrou no for");
+
             if (aulasDoDia.getDiaDaSemana().equals(converterDayOfWeekParaPT(diaAtual))) {
+                System.out.println("achou a aula");
+                System.out.println(aulasDoDia.getAulas().get(idAula).getProfessor().getNome());
                 return aulasDoDia.getAulas().get(idAula);
             }
+
         }
 
         return null;

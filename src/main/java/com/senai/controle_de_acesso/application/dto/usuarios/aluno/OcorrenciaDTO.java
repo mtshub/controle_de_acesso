@@ -5,8 +5,6 @@ import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Aluno;
 import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Ocorrencia;
 import com.senai.controle_de_acesso.domain.enums.StatusDaOcorrencia;
 import com.senai.controle_de_acesso.domain.enums.TipoDeOcorrencia;
-import com.senai.controle_de_acesso.domain.repositories.usuarios.aluno.AlunoRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 
 import java.time.LocalDateTime;
 
