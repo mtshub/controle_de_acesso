@@ -88,6 +88,11 @@ public class OcorrenciaServiceDomain {
         messagingTemplate.convertAndSend("/topic/professor/" + professor.getId(), OcorrenciaDTO.toDTO(saved));
     }
 
+    public void criarOcorrenciaDeSaida(OcorrenciaDTO dto,Long idAluno) {
+        Aluno aluno = alunoRepository.findById(idAluno)
+                .orElseThrow(() -> new RuntimeException("Aluno não encontrado"));
+    }
+
     public void confirmarCiencia(OcorrenciaDTO dto) {
         Ocorrencia ocorrencia = ocorrenciaRepository.findById(dto.id()).orElseThrow(() -> new RuntimeException("Ocorrência não encontrada"));
 
