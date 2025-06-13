@@ -9,6 +9,8 @@ import org.springframework.messaging.handler.annotation.MessageMapping;
 import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.List;
 
 @RestController
@@ -19,7 +21,7 @@ public class OcorrenciaController {
     OcorrenciaService ocorrenciaService;
 
     @Autowired
-    OcorrenciaServiceDomain ocorrenciaServiceDomain;
+    OcorrenciaServiceDomain ocorrenciaServiceDM;
 
     @PostMapping
     public ResponseEntity<Void> cadastrarOcorrencia (@RequestBody OcorrenciaDTO dto){
@@ -50,29 +52,24 @@ public class OcorrenciaController {
 
     }
 
-    @GetMapping("/aluno/{alunoId}")
-    public ResponseEntity<List<OcorrenciaDTO>> listarPorAlunoId(@PathVariable Long alunoId) {
-        return ResponseEntity.ok(ocorrenciaService.listarPorAlunoId(alunoId));
-    }
-
-
     @MessageMapping("/ocorrencia/saida")
     public void solicitarSaida(@Payload OcorrenciaDTO dto) {
-        ocorrenciaServiceDomain.solicitarSaidaAntecipada(dto);
+        ocorrenciaServiceDM.solicitarSaidaAntecipada(dto);
     }
 
     @MessageMapping("/ocorrencia/decisao")
     public void decidirSaida(@Payload OcorrenciaDTO dto) {
-        ocorrenciaServiceDomain.decidirSaida(dto);
+        ocorrenciaServiceDM.decidirSaida(dto);
     }
 
     @MessageMapping("/ocorrencia/ciencia")
     public void darCiencia(@Payload OcorrenciaDTO dto) {
-        ocorrenciaServiceDomain.confirmarCiencia(dto);
+        ocorrenciaServiceDM.confirmarCiencia(dto);
     }
 
     public void processarMqtt(String idAcesso) {
         System.out.println(idAcesso);
-        ocorrenciaServiceDomain.criarOcorrenciaDeAtraso(idAcesso);
+
+        ocorrenciaService.criarOcorrenciaDeAtraso(idAcesso);
     }
 }

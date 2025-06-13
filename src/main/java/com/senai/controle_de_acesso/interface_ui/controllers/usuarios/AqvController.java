@@ -2,10 +2,15 @@ package com.senai.controle_de_acesso.interface_ui.controllers.usuarios;
 
 import com.senai.controle_de_acesso.application.dto.usuarios.AqvDTO;
 import com.senai.controle_de_acesso.application.dto.usuarios.ProfessorDTO;
+import com.senai.controle_de_acesso.application.dto.usuarios.aluno.OcorrenciaDTO;
 import com.senai.controle_de_acesso.application.services.usuarios.AqvService;
 import com.senai.controle_de_acesso.application.services.usuarios.ProfessorService;
+import com.senai.controle_de_acesso.application.services.usuarios.aluno.OcorrenciaService;
+import com.senai.controle_de_acesso.domain.service.OcorrenciaServiceDomain;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.messaging.handler.annotation.MessageMapping;
+import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -15,6 +20,9 @@ import java.util.List;
 public class AqvController {
     @Autowired
     AqvService aqvService;
+
+    @Autowired
+    private OcorrenciaServiceDomain ocorrenciaService;
 
     @PostMapping
     public ResponseEntity<Void> cadastrarAQV(@RequestBody AqvDTO dto){
@@ -47,4 +55,9 @@ public class AqvController {
         }
         return ResponseEntity.notFound().build();
     }
+
+//    @MessageMapping("/ocorrencia/ciencia")
+//    public void darCiencia(@Payload OcorrenciaDTO dto) {
+//        ocorrenciaService.confirmarCiencia(dto);
+//    }
 }

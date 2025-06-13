@@ -31,18 +31,19 @@ public class TurmaService {
 
         Turma turma = dto.fromDTO();
 
-        Curso curso = cursoRepository.findById(dto.id())
+        Curso curso = cursoRepository.findById(dto.cursoId())
                 .orElseThrow(() -> new RuntimeException("Curso não encontrado"));
         turma.setCurso(curso);
 
         SubTurma subTurma = new SubTurma();
-
+        turma.setSubTurmas(new ArrayList<>());
         turma.getSubTurmas().add(subTurma);
 
         subTurma.setNome("Turma "+ turma.getSubTurmas().size());
         subTurma.setTurma(turma);
 
         Semestre semestre = new Semestre();
+        subTurma.setSemestres(new ArrayList<>());
         subTurma.getSemestres().add(semestre);
         semestre.setNomeDaTurma(
                 subTurma.getSemestres().size() +
