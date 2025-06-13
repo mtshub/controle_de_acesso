@@ -2,7 +2,7 @@ package com.senai.controle_de_acesso.interface_ui.controllers.usuarios.aluno;
 
 import com.senai.controle_de_acesso.application.dto.usuarios.aluno.OcorrenciaDTO;
 import com.senai.controle_de_acesso.application.services.usuarios.aluno.OcorrenciaService;
-import com.senai.controle_de_acesso.domain.service.OcorrenciaServiceDM;
+import com.senai.controle_de_acesso.domain.service.OcorrenciaServiceDomain;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.messaging.handler.annotation.MessageMapping;
@@ -19,7 +19,7 @@ public class OcorrenciaController {
     OcorrenciaService ocorrenciaService;
 
     @Autowired
-    OcorrenciaServiceDM ocorrenciaServiceDM;
+    OcorrenciaServiceDomain ocorrenciaServiceDomain;
 
     @PostMapping
     public ResponseEntity<Void> cadastrarOcorrencia (@RequestBody OcorrenciaDTO dto){
@@ -58,21 +58,21 @@ public class OcorrenciaController {
 
     @MessageMapping("/ocorrencia/saida")
     public void solicitarSaida(@Payload OcorrenciaDTO dto) {
-        ocorrenciaServiceDM.solicitarSaidaAntecipada(dto);
+        ocorrenciaServiceDomain.solicitarSaidaAntecipada(dto);
     }
 
     @MessageMapping("/ocorrencia/decisao")
     public void decidirSaida(@Payload OcorrenciaDTO dto) {
-        ocorrenciaServiceDM.decidirSaida(dto);
+        ocorrenciaServiceDomain.decidirSaida(dto);
     }
 
     @MessageMapping("/ocorrencia/ciencia")
     public void darCiencia(@Payload OcorrenciaDTO dto) {
-        ocorrenciaServiceDM.confirmarCiencia(dto);
+        ocorrenciaServiceDomain.confirmarCiencia(dto);
     }
 
     public void processarMqtt(String idAcesso) {
         System.out.println(idAcesso);
-        ocorrenciaServiceDM.criarOcorrenciaDeAtraso(idAcesso);
+        ocorrenciaServiceDomain.criarOcorrenciaDeAtraso(idAcesso);
     }
 }

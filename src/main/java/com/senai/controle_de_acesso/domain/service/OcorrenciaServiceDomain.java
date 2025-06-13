@@ -18,7 +18,7 @@ import org.springframework.stereotype.Service;
 import java.time.LocalDateTime;
 
 @Service
-public class OcorrenciaServiceDM {
+public class OcorrenciaServiceDomain {
 
     @Autowired
     private SimpMessagingTemplate messagingTemplate;
