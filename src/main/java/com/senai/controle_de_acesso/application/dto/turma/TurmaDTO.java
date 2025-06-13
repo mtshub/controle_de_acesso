@@ -1,8 +1,10 @@
 package com.senai.controle_de_acesso.application.dto.turma;
 
 
+import com.senai.controle_de_acesso.domain.entities.curso.Curso;
 import com.senai.controle_de_acesso.domain.entities.turma.Turma;
 import com.senai.controle_de_acesso.domain.enums.Periodos;
+import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
