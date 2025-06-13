@@ -1,6 +1,6 @@
 package com.senai.controle_de_acesso.infrastructure.mqtt;
 
-import com.senai.controle_de_acesso.domain.service.JustificativaServiceDM;
+import com.senai.controle_de_acesso.domain.service.JustificativaServiceDomain;
 import com.senai.controle_de_acesso.interface_ui.controllers.usuarios.aluno.OcorrenciaController;
 import jakarta.annotation.PostConstruct;
 import org.eclipse.paho.client.mqttv3.*;
@@ -17,7 +17,7 @@ public class MqttSubscriber {
     private OcorrenciaController ocController;
 
     @Autowired
-    private JustificativaServiceDM juController;
+    private JustificativaServiceDomain juController;
 
     @PostConstruct
     public void iniciarMqtt() {

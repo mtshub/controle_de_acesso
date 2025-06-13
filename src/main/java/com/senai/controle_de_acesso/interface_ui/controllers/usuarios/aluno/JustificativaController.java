@@ -3,8 +3,7 @@ package com.senai.controle_de_acesso.interface_ui.controllers.usuarios.aluno;
 import com.senai.controle_de_acesso.application.dto.usuarios.aluno.JustificativaDTO;
 import com.senai.controle_de_acesso.application.services.usuarios.aluno.JustificativaService;
 import com.senai.controle_de_acesso.domain.entities.usuarios.aluno.Justificativa;
-import com.senai.controle_de_acesso.domain.enums.StatusDaJustificativa;
-import com.senai.controle_de_acesso.domain.service.JustificativaServiceDM;
+import com.senai.controle_de_acesso.domain.service.JustificativaServiceDomain;
 import jakarta.persistence.EntityNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -18,13 +17,13 @@ import java.util.List;
 public class JustificativaController {
 
     private final JustificativaService justificativaService;
-    private final JustificativaServiceDM justificativaServiceDM;
+    private final JustificativaServiceDomain justificativaServiceDomain;
 
     @Autowired
     public JustificativaController(JustificativaService justificativaService,
-                                   JustificativaServiceDM justificativaServiceDM) {
+                                   JustificativaServiceDomain justificativaServiceDomain) {
         this.justificativaService = justificativaService;
-        this.justificativaServiceDM = justificativaServiceDM;
+        this.justificativaServiceDomain = justificativaServiceDomain;
     }
 
     @PostMapping
@@ -52,7 +51,7 @@ public class JustificativaController {
 
     @GetMapping("/pendentes")
     public ResponseEntity<List<JustificativaDTO>> listarTodosAguardando() {
-        return ResponseEntity.ok(justificativaServiceDM.listarTodosAguardando());
+        return ResponseEntity.ok(justificativaServiceDomain.listarTodosAguardando());
     }
 
 
@@ -72,7 +71,7 @@ public class JustificativaController {
     @PostMapping("/atraso")
     public ResponseEntity<?> criarJustificativaDoAluno(@RequestBody JustificativaDTO dto) {
         try {
-            Justificativa justificativa = justificativaServiceDM.criarJustificativaDoAluno(dto);
+            Justificativa justificativa = justificativaServiceDomain.criarJustificativaDoAluno(dto);
             return ResponseEntity.status(HttpStatus.CREATED)
                     .body(JustificativaDTO.toDTO(justificativa));
         } catch (EntityNotFoundException e) {

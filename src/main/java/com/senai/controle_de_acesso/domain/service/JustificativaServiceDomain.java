@@ -17,11 +17,10 @@ import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDate;
 import java.util.List;
 
 @Service
-public class JustificativaServiceDM {
+public class JustificativaServiceDomain {
 
     @Autowired
     private SimpMessagingTemplate messagingTemplate;
