@@ -64,49 +64,34 @@ public class OcorrenciaService {
     @Transactional
     public void criarOcorrenciaDeAtraso(String idAcesso) {
         LocalDateTime horarioEntrada = LocalDateTime.now();
-        System.out.println("aluno passou: " + horarioEntrada + " / " + idAcesso);
         Optional<Aluno> alunoOpt = ocorrenciaServiceDomain.encontrarAlunoPorIdAcesso(idAcesso);
 
         if(alunoOpt.isPresent()) {
             Aluno aluno = alunoOpt.get();
-            System.out.println("aluno encontrado: " + aluno.getNome());
 
             if(ocorrenciaServiceDomain.verificarAtraso(aluno, horarioEntrada)) {
-                System.out.println("atrasado");
                 AQV aqv = aqvRepository.findFirstByOrderByIdAsc().orElseThrow(() -> new RuntimeException("AQV não encontrada"));
-                System.out.println("aqv: " + aqv.getNome());
-
                 Ocorrencia ocorrencia = new Ocorrencia();
+
                 ocorrencia.setAluno(aluno);
-                System.out.println("ocorrencia criada: " + ocorrencia.getAluno().getNome());
 
                 Aula aulaAtual = ocorrenciaServiceDomain.aulaAtual(aluno, horarioEntrada);
-                System.out.println("aula: " + aulaAtual.getProfessor().getNome());
 
                 ocorrencia.setProfessorResponsavel(aulaAtual.getProfessor());
 
-                System.out.println(ocorrencia.getProfessorResponsavel().getNome());
-
                 ocorrencia.setTipo(TipoDeOcorrencia.ATRASO);
 
-                System.out.println("horario de entrada do aluno: " + horarioEntrada);
+                ocorrencia.setDescricao("Atraso");
+
+                ocorrencia.setStatus(StatusDaOcorrencia.AGUARDANDO);
+
                 ocorrencia.setDataHoraCriacao(horarioEntrada);
 
                 ocorrencia.setUnidadeCurricular(aulaAtual.getUnidadeCurricular());
 
-                System.out.println("tudo certo");
                 ocorrenciaRepository.save(ocorrencia);
-
-                ocorrenciaServiceDomain.mudarStatusEEnviarOcorrencia(StatusDaOcorrencia.AGUARDANDO, aqv, ocorrencia);
             }
-
         }
-
-        System.out.println(idAcesso);
     }
 
 }
-
-
-
-

@@ -96,7 +96,6 @@ public class OcorrenciaServiceDomain {
     }
 
     public Optional<Aluno> encontrarAlunoPorIdAcesso(String idAcesso) {
-
         return alunoRepository.findByIdAcesso(idAcesso);
     }
 
@@ -109,75 +108,61 @@ public class OcorrenciaServiceDomain {
     }
 
     private Optional<HorarioSemanal> pegarHorarioSemanal(Aluno aluno) {
+        System.out.println("entrou no horario semanal");
         LocalDate segundaDaSemanaAtual = LocalDate.now().with(DayOfWeek.MONDAY);
 
         Optional<Semestre> semestreOpt = semestreRepository.findBySubTurma(aluno.getSubTurma());
 
-        if(semestreOpt.isPresent()) {
-            System.out.println("achou o semestre");
+        if (semestreOpt.isPresent()) {
             Semestre semestre = semestreOpt.get();
 
-            for(HorarioSemanal horarioSemanal : semestre.getHorariosSemanais()) {
-                if(horarioSemanal.getSemanaReferencia().equals(segundaDaSemanaAtual)) {
+            for (HorarioSemanal horarioSemanal : semestre.getHorariosSemanais()) {
+                if (horarioSemanal.getSemanaReferencia().equals(segundaDaSemanaAtual)) {
                     return Optional.of(horarioSemanal);
                 }
             }
         }
 
+        System.out.println("não tem horario semanal");
         return Optional.empty();
     }
 
     @Transactional
     public Aula aulaAtual(Aluno aluno, LocalDateTime entradaAluno) {
-        System.out.println("teste");
-
-//        Optional<HorarioSemanal> horaSemanaOpt = pegarHorarioSemanal(aluno);
-//        System.out.println("pegou horario semanal");
+        Optional<HorarioSemanal> horaSemanaOpt = pegarHorarioSemanal(aluno);
 
         Optional<Semestre> semestreOpt = semestreRepository.findBySubTurma(aluno.getSubTurma());
 
-        if(semestreOpt.isPresent()) {
+        if (semestreOpt.isPresent()) {
             Semestre semestre = semestreOpt.get();
             HorarioPadrao horarioPadrao = semestre.getHorarioPadrao();
 
             LocalTime horarioDeEntradaTurma = aluno.getSubTurma().getTurma().getHorarioDeEntrada();
-            System.out.println("horario de entrada: " + horarioDeEntradaTurma);
 
             int tempoAula = aluno.getSubTurma().getTurma().getCurso().getTipoDeCurso().getMinutosPorAula();
-            System.out.println("tempo de aula: " + tempoAula);
 
             long minutosAposEntrada = Duration.between(horarioDeEntradaTurma, entradaAluno).toMinutes();
-            System.out.println("entrou após: " + minutosAposEntrada);
 
             int indiceAula = (int) minutosAposEntrada / tempoAula;
             DayOfWeek diaAtual = entradaAluno.getDayOfWeek();
 
-//        if (horaSemanaOpt.isPresent()) {
-//            HorarioSemanal horarioSemanal = horaSemanaOpt.get();
-//
-//            return verificarUC(horarioSemanal, diaAtual, indiceAula);
-//        }
+            if (horaSemanaOpt.isPresent()) {
+                HorarioSemanal horarioSemanal = horaSemanaOpt.get();
 
-            System.out.println(diaAtual + " / " + indiceAula);
+                return verificarUC(horarioSemanal, diaAtual, indiceAula);
+            }
+
             return verificarUC(horarioPadrao, diaAtual, indiceAula);
         }
         return null;
     }
 
     private Aula verificarUC(HorarioBase horarioBase, DayOfWeek diaAtual, int idAula) {
-        System.out.println(horarioBase.toString());
-
         for (AulasDoDia aulasDoDia : horarioBase.getListaDeAulasDoDia()) {
-            System.out.println("entrou no for");
-
             if (aulasDoDia.getDiaDaSemana().equals(converterDayOfWeekParaPT(diaAtual))) {
-                System.out.println("achou a aula");
-                System.out.println(aulasDoDia.getAulas().get(idAula).getProfessor().getNome());
                 return aulasDoDia.getAulas().get(idAula);
             }
-
         }
-
         return null;
     }
 
@@ -190,13 +175,6 @@ public class OcorrenciaServiceDomain {
             case FRIDAY -> DiasSemanais.SEXTA_FEIRA;
             default -> throw new IllegalArgumentException("Dia não suportado: " + diaAtual);
         };
-    }
-
-    public int pegarSemestreAtual(Aluno aluno) {
-        LocalDate semestreInicial = aluno.getSubTurma().getTurma().getDataInicial();
-        long mesesPassados = MONTHS.between(semestreInicial, LocalDate.now());
-
-        return (int) (mesesPassados / 6) + 1;
     }
 
     public void mudarStatusEEnviarOcorrencia(StatusDaOcorrencia status, Usuario usuarioDestino, Ocorrencia ocorrencia) {
