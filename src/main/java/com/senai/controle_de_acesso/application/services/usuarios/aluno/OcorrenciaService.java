@@ -69,6 +69,10 @@ public class OcorrenciaService {
         if(alunoOpt.isPresent()) {
             Aluno aluno = alunoOpt.get();
 
+            if(ocorrenciaServiceDomain.verificarEntradaPosTerminoAulas(aluno, horarioEntrada)) {
+                return;
+            }
+
             if(ocorrenciaServiceDomain.verificarAtraso(aluno, horarioEntrada)) {
                 AQV aqv = aqvRepository.findFirstByOrderByIdAsc().orElseThrow(() -> new RuntimeException("AQV não encontrada"));
                 Ocorrencia ocorrencia = new Ocorrencia();

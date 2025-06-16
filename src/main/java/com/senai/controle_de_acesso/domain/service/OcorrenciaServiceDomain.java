@@ -104,6 +104,15 @@ public class OcorrenciaServiceDomain {
         return alunoRepository.findByIdAcesso(idAcesso);
     }
 
+    public boolean verificarEntradaPosTerminoAulas(Aluno aluno, LocalDateTime entradaAluno) {
+        LocalTime horarioDeEntradaTurma = aluno.getSubTurma().getTurma().getHorarioDeEntrada();
+        int tempoAula = aluno.getSubTurma().getTurma().getCurso().getTipoDeCurso().getMinutosPorAula();
+        int qtdAulasDia = aluno.getSubTurma().getTurma().getQuantidadeDeAulasPorDia();
+        LocalTime fimAulasDoDia = horarioDeEntradaTurma.plusMinutes((long) tempoAula * qtdAulasDia);
+
+        return entradaAluno.toLocalTime().isAfter(fimAulasDoDia);
+    }
+
     public boolean verificarAtraso(Aluno aluno, LocalDateTime entradaAluno) {
         LocalTime horarioDeEntradaTurma = aluno.getSubTurma().getTurma().getHorarioDeEntrada();
         LocalTime horaEntradaAluno = entradaAluno.toLocalTime();
